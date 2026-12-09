@@ -74,7 +74,6 @@
       width: 100%; max-width: 800px; background-color: var(--bg-contenedor);
       border-radius: 12px; padding: 25px; box-shadow: 0 0 25px var(--sombra);
       border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
-      flex-grow: 1; /* <-- ESTA ES LA MAGIA */
     }
 
     /* SECCIONES CON COLORES EXACTOS */
@@ -91,7 +90,7 @@
     .precoro { background-color: #b19cd9; }
     .coro { background-color: #ff6b6b; }
     .puente { background-color: #ffd966; }
-    .outro { background-color: #f9a8d4; } /* Usado para Pregón y Final */
+    .outro { background-color: #f9a8d4; }
     
     /* ESTILOS DE ACORDES Y NOTAS */
     .linea-acordes { 
@@ -170,8 +169,8 @@
 
   <header>
     <a href="../index.html" title="Volver al portal">
-      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-      <div style="display:none; font-size:3rem; margin-bottom:10px;">DEVON</div>
+      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div style="display:none; width: 120px; height: 120px; background: linear-gradient(135deg,#ff2d95,#a855f7,#00d9ff); color:#fff; font-family:Georgia,serif; font-weight:900; font-size:2rem; align-items:center; justify-content:center; border-radius:50%; margin: 0 auto 10px; border: 3px solid #ffe14a; box-shadow: 0 0 20px rgba(255,45,149,0.5);">D</div>
     </a>
     <h1>Fix You</h1>
     <p><strong>BPM:</strong> ~138 · <strong>D#</strong> · <strong style="color:#39ff88">Vel. óptima: 0.15x</strong></p>
@@ -195,41 +194,33 @@
   </div>
 
   <main class="contenedor" id="contenedor">
-
     <!-- 1 ESTROFA -->
     <section class="seccion estrofa">
       <span class="etiqueta">1️⃣ 🎹🎤 ESTROFA</span>
-      <div class="linea-acordes">
-        <span style="font-weight: bold; font-style: italic;">ORGANO + VOZ X 4</span>
-      </div>
+      <div class="linea-acordes"><span style="font-weight: bold; font-style: italic;">ORGANO + VOZ X 4</span></div>
     </section>
 
     <!-- 2 ESTROFA -->
     <section class="seccion estrofa">
       <span class="etiqueta">2️⃣ 🎹🎤 ESTROFA</span>
-      <div class="linea-acordes">
-        <span style="font-weight: bold; font-style: italic;">ORGANO + VOZ X 4</span>
-      </div>
+      <div class="linea-acordes"><span style="font-weight: bold; font-style: italic;">ORGANO + VOZ X 4</span></div>
     </section>
 
     <!-- CORO 1 -->
     <section class="seccion coro">
       <span class="etiqueta">🔥 CORO 1</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
         <span class="letra-roja">Lights will guide you home</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
         <span class="letra-roja">And ignite your bones</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span> <span class="acorde-paren">(C)</span> <span class="acorde">D</span>
       </div>
     </section>
@@ -238,8 +229,7 @@
     <section class="seccion intro">
       <span class="etiqueta">🎵 🎹 PIANO</span>
       <div class="linea-acordes">
-        <span class="acorde">D#</span>
-        <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
+        <span class="acorde">D#</span> <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
       </div>
     </section>
 
@@ -247,26 +237,22 @@
     <section class="seccion estrofa">
       <span class="etiqueta">3️⃣ ESTROFA</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
         <span style="color: #00d9ff; font-size: 1.2rem; margin-left: 5px;">➡️</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
         <span style="color: #00d9ff; font-size: 1.2rem; margin-left: 5px;">➡️</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
         <span style="color: #00d9ff; font-size: 1.2rem; margin-left: 5px;">➡️</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde-paren">(fg ⤵️ D ⤵️ C ⤵️ A#)</span>
         <span style="color: #00d9ff; font-size: 1.2rem; margin-left: 5px;">➡️</span>
       </div>
@@ -276,20 +262,17 @@
     <section class="seccion coro">
       <span class="etiqueta">🔥 CORO 2</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
         <span class="letra-roja">Lights will guide you home</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
         <span class="letra-roja">And ignite your bones</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span> <span class="acorde-paren">(C)</span> <span class="acorde">D</span>
         <span class="letra-roja">I will try</span>
       </div>
@@ -299,13 +282,11 @@
     <section class="seccion intro">
       <span class="etiqueta">🎵 🎸 GUITAR</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde">D#</span> <span class="acorde">A#</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">C</span> <span class="acorde">G#</span> <span class="acorde">D#</span> <span class="acorde">A#</span>
       </div>
     </section>
@@ -314,13 +295,11 @@
     <section class="seccion intro">
       <span class="etiqueta">🎵 🎸 GUITAR + TODOS</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde">D#</span> <span class="acorde">A#</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">C</span> <span class="acorde">G#</span> <span class="acorde">D#</span> <span class="acorde">A#</span>
       </div>
     </section>
@@ -328,10 +307,8 @@
     <!-- PREGON -->
     <section class="seccion outro">
       <span class="etiqueta">📜 PREGON</span>
-      
       <div class="linea-acordes" style="align-items: flex-start;">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <div><span class="acorde">D#</span> <span class="letra-roja">Tears stream</span></div>
           <div><span class="acorde">G#</span> <span class="letra-roja">down your face</span></div>
@@ -339,10 +316,8 @@
           <div><span class="acorde">A#</span> <span class="letra-roja">you cannot replace</span></div>
         </div>
       </div>
-
       <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <div><span class="acorde">C</span> <span class="letra-roja">Tears stream</span></div>
           <div><span class="acorde">G#</span> <span class="letra-roja">down your face</span></div>
@@ -350,10 +325,8 @@
           <div><span class="acorde">A#</span></div>
         </div>
       </div>
-
       <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <div><span class="acorde">D#</span> <span class="letra-roja">Tears stream</span></div>
           <div><span class="acorde">G#</span> <span class="letra-roja">down your face</span></div>
@@ -361,10 +334,8 @@
           <div><span class="acorde">G</span> <span class="letra-roja">learn from my mistakes</span></div>
         </div>
       </div>
-
       <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <div><span class="acorde">C</span> <span class="letra-roja">Tears stream</span></div>
           <div><span class="acorde">G#</span> <span class="letra-roja">down your face</span></div>
@@ -378,71 +349,59 @@
     <section class="seccion outro">
       <span class="etiqueta">🎤 FINAL · SOLO VOZ + MARCANDO</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde-paren">(G)</span> <span class="acorde">A#</span> <span class="acorde-paren">(C)</span> <span class="acorde">D</span> <span class="acorde-paso">d#</span>
       </div>
     </section>
-
   </main>
 
-  <!-- BOTÓN VOLVER AL PORTAL (AL FINAL) -->
+  <!-- BOTÓN Y FOOTER JUNTOS PARA IRSE AL FONDO -->
   <div style="margin-top: auto; padding-top: 25px; text-align: center; width: 100%;">
     <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
+    <footer style="border: none;">
+      <p><strong>SAO - TOTAL FEST</strong></p>
+      <p>Guía de Bajo — "Fix You" | Apuntes de SAO</p>
+    </footer>
   </div>
 
-  <footer>
-    <p><strong>SAO - TOTAL FEST</strong></p>
-    <p>Guía de Bajo — "Fix You" | Apuntes de SAO</p>
-  </footer>
-
   <script>
-    /* ══════ LÓGICA DE MODOS ══════ */
     function cambiarModo(modo) {
       document.body.classList.remove('modo-dia', 'modo-show');
       if (modo === 'dia') document.body.classList.add('modo-dia');
       else if (modo === 'show') document.body.classList.add('modo-show');
-      
       document.querySelectorAll('.modos button').forEach(btn => {
         btn.classList.toggle('on', btn.dataset.modo === modo);
       });
       localStorage.setItem('modo-guia', modo);
     }
-
     document.addEventListener('DOMContentLoaded', () => {
       const modoGuardado = localStorage.getItem('modo-guia') || 'noche';
       cambiarModo(modoGuardado);
     });
 
-    /* ══════ LÓGICA DE AUTO-SCROLL ══════ */
     let scrollActivo = false;
     let velocidad = 1;
     let intervaloScroll = null;
     let acumuladorPixeles = 0; 
-    
     const btnPlay = document.getElementById('btnPlay');
     const velDisplay = document.getElementById('velDisplay');
 
     function toggleScroll() {
       if (scrollActivo) { detenerScroll(); } else { iniciarScroll(); }
     }
-
     function iniciarScroll() {
       scrollActivo = true;
       btnPlay.textContent = '⏸ Pausar';
       btnPlay.style.background = 'linear-gradient(135deg, #ff6b6b, #8b0000)';
       btnPlay.style.color = '#fff';
-      
       intervaloScroll = setInterval(() => {
         acumuladorPixeles += velocidad;
         if (acumuladorPixeles >= 1) {
@@ -455,7 +414,6 @@
         }
       }, 20);
     }
-
     function detenerScroll() {
       scrollActivo = false;
       clearInterval(intervaloScroll);
@@ -463,26 +421,22 @@
       btnPlay.style.background = 'linear-gradient(135deg, #ffe14a, #ff8a3d)';
       btnPlay.style.color = '#000';
     }
-
     function cambiarVelocidad(delta) {
       velocidad += delta;
       if (velocidad < 0.01) velocidad = 0.01; 
       if (velocidad > 10) velocidad = 10;
       let textoVel = velocidad < 1 ? velocidad.toFixed(2) : velocidad;
       velDisplay.textContent = 'Vel: ' + textoVel + 'x';
-      
       if (scrollActivo) {
         clearInterval(intervaloScroll);
         iniciarScroll(); 
         btnPlay.textContent = '⏸ Pausar'; 
       }
     }
-
     function resetScroll() {
       detenerScroll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(err => {
@@ -492,7 +446,6 @@
         document.exitFullscreen();
       }
     }
-
     document.addEventListener('keydown', (e) => {
       if (e.code === 'Space') { e.preventDefault(); toggleScroll(); }
       if (e.code === 'ArrowUp') { e.preventDefault(); cambiarVelocidad(0.05); }
@@ -501,6 +454,5 @@
       if (e.code === 'KeyF') { toggleFullscreen(); }
     });
   </script>
-
 </body>
 </html>
