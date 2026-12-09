@@ -10,7 +10,6 @@
   <meta name="theme-color" content="#12063a">
 
   <style>
-    /* ══════ ESTILOS BASE DE LA PLANTILLA ══════ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     :root {
@@ -84,6 +83,7 @@
       width: 100%; max-width: 800px; background-color: var(--bg-contenedor);
       border-radius: 12px; padding: 25px; box-shadow: 0 0 25px var(--sombra);
       border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
+      flex-grow: 1;
     }
 
     /* SECCIONES CON COLORES EXACTOS */
@@ -132,9 +132,10 @@
     .letra-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; font-family: 'Consolas', monospace; font-size: 1.1rem; font-weight: 700; }
     .letra-block div { margin-bottom: 2px; }
 
-    /* ══════ NUEVO FOOTER UNIFICADO ══════ */
+    /* ══════ FOOTER BLINDADO ══════ */
     .footer-final {
       margin-top: 40px;
+      padding-bottom: 20px;
       text-align: center; 
       width: 100%;
       color: #888; 
@@ -179,8 +180,7 @@
 
   <header>
     <a href="../index.html" title="Volver al portal">
-      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div style="display:none; width: 120px; height: 120px; background: linear-gradient(135deg,#ff2d95,#a855f7,#00d9ff); color:#fff; font-family:Georgia,serif; font-weight:900; font-size:2rem; align-items:center; justify-content:center; border-radius:50%; margin: 0 auto 10px; border: 3px solid #ffe14a; box-shadow: 0 0 20px rgba(255,45,149,0.5);">D</div>
+      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\' viewBox=\'0 0 120 120\'><circle cx=\'60\' cy=\'60\' r=\'55\' fill=\'%23a855f7\' stroke=\'%23ffe14a\' stroke-width=\'4\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'60\' font-family=\'Georgia, serif\' font-weight=\'bold\' fill=\'white\'>D</text></svg>';" />
     </a>
     <h1>Fix You</h1>
     <p><strong>BPM:</strong> ~138 · <strong>D#</strong> · <strong style="color:#39ff88">Vel. óptima: 0.15x</strong></p>
@@ -363,7 +363,6 @@
     </section>
   </main>
 
-  <!-- NUEVO BLOQUE DE CIERRE UNIFICADO Y CENTRADO -->
   <div class="footer-final">
     <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
     <div style="margin-top: 25px;">
