@@ -18,7 +18,8 @@ const GUIAS = {
   
   // --- ACÁ AGREGAMOS LA NUEVA ---
   "coldplay-adventure-of-a-lifetime": ["bajo"],
-  "coldplay-clocks": ["bajo"]
+  "coldplay-clocks": ["bajo"],
+  "coldplay-fix-you": ["bajo"] // <-- Agregás esta línea  
   
   // Si agregás más, acordate de poner la coma en la línea de arriba:
   // "coldplay-viva-la-vida": ["bajo"],
