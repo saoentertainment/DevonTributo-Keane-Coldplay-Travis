@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía DEVON · Bajo — In My Place</title>
+
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="apple-touch-icon" href="../icon.svg">
+  <meta name="theme-color" content="#12063a">
+
+  <style>
+    /* ══════ ESTILOS BASE DE LA PLANTILLA ══════ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg-body: #0d0d0d;
+      --bg-contenedor: #1a1a1a;
+      --texto-body: #fff;
+      --sombra: rgba(255, 225, 74, 0.1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-body); color: #000; line-height: 1.7;
+      padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+      transition: background-color 0.3s;
+    }
+    
+    header { text-align: center; margin-bottom: 10px; padding: 10px; }
+    header a { display: inline-block; text-decoration: none; }
+    header img {
+      max-width: 220px; width: 100%; height: auto; margin-bottom: 10px;
+      filter: drop-shadow(0 0 15px rgba(255, 45, 149, 0.5));
+      cursor: pointer; transition: transform 0.2s ease;
+    }
+    header img:hover { transform: scale(1.05); }
+    header h1 { color: #ffe14a; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 225, 74, 0.4); }
+    
+    header p { color: #00d9ff; font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; }
+    header p strong { color: var(--texto-body); }
+
+    /* ══════ BOTÓN VOLVER ══════ */
+    .btn-volver {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      padding: 10px 22px; background: rgba(255,255,255,.08); color: #fff;
+      border: 2px solid rgba(255,255,255,.15); border-radius: 30px;
+      text-decoration: none; font-weight: 800; font-size: 0.85rem;
+      letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s ease;
+    }
+    .btn-volver:hover { background: #ff2d95; color: #fff; border-color: #ff2d95; transform: translateY(-2px); }
+
+    /* ══════ MODOS DE PANTALLA ══════ */
+    .modos {
+      display: flex; gap: 8px; margin: 15px auto 20px; max-width: 400px; width: 100%; justify-content: center;
+    }
+    .modos button {
+      flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc;
+      background: rgba(255,255,255,0.1); color: #fff; font-weight: bold; cursor: pointer;
+      transition: all 0.2s; font-family: inherit; font-size: 0.8rem;
+    }
+    .modos button:hover { background: rgba(255,255,255,0.2); }
+    .modos button.on { background: #ffe14a; color: #000; border-color: #ffe14a; box-shadow: 0 0 10px rgba(255,225,74,0.4); }
+
+    /* BARRA DE CONTROLES */
+    .controles {
+      position: sticky; top: 10px; z-index: 100;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      background-color: rgba(26, 26, 26, 0.95); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px); width: 100%; max-width: 800px; border: 1px solid rgba(255,255,255,.1);
+    }
+    .controles button {
+      background: linear-gradient(135deg, #ffe14a, #ff8a3d); color: #000;
+      border: none; padding: 10px 16px; border-radius: 8px;
+      font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s;
+      box-shadow: 0 2px 8px rgba(255, 225, 74, 0.3);
+    }
+    .controles button:hover { transform: translateY(-2px); }
+    .controles .velocidad { color: #fff; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; padding: 0 8px; }
+
+    /* CONTENEDOR PRINCIPAL */
+    .contenedor {
+      width: 100%; max-width: 800px; background-color: var(--bg-contenedor);
+      border-radius: 12px; padding: 25px; box-shadow: 0 0 25px var(--sombra);
+      border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
+      flex-grow: 1; /* Ayuda a empujar el pie de página al fondo */
+    }
+
+    /* SECCIONES CON COLORES EXACTOS */
+    .seccion { margin-bottom: 20px; padding: 15px 20px; border-radius: 8px; text-align: left; }
+    .etiqueta {
+      display: inline-block; font-size: 0.75rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px;
+      border-radius: 20px; margin-bottom: 12px; background-color: rgba(0, 0, 0, 0.25); color: #000;
+    }
+
+    .intro { background-color: #d3d3d3; }
+    .estrofa { background-color: #add8e6; }
+    .precoro { background-color: #b19cd9; }
+    .coro { background-color: #ff6b6b; }
+    .puente { background-color: #ffd966; }
+    .outro { background-color: #f9a8d4; }
+
+    .linea-acordes { 
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; 
+      margin: 8px 0; font-family: 'Consolas', monospace; font-size: 1.1rem; font-weight: 700; color: #000;
+    }
+    
+    .etiqueta-v {
+      font-weight: 900; color: #4a2000; background-color: #fbdab1;
+      padding: 2px 8px; border-radius: 4px; border: 1px solid #d2b48c;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.9rem;
+      display: inline-block; min-width: 32px; text-align: center; flex-shrink: 0;
+    }
+
+    .prefix-slot { display: inline-flex; align-items: center; width: 60px; flex-shrink: 0; }
+
+    .acorde-paren {
+      background-color: #ffcccc; color: #cc0000; font-weight: 900;
+      padding: 1px 6px; border-radius: 4px; border: 1px solid #ff6666;
+      letter-spacing: 0.5px; white-space: nowrap;
+    }
+
+    .acorde { font-weight: 800; white-space: nowrap; }
+    .acorde-paso {
+      font-weight: 900; color: #0d5c2e; background-color: rgba(13, 92, 46, 0.15);
+      padding: 1px 7px; border-radius: 5px; border: 1.5px solid #0d5c2e;
+    }
+    .caja-rosa {
+      background-color: #ffb6c1; border: 1.5px solid #ff2d95; padding: 1px 6px; border-radius: 4px; font-weight: 900; color: #000;
+    }
+    
+    .letra-roja { color: #d10000; font-weight: 800; font-style: italic; white-space: nowrap; margin-left: 5px;}
+    .letra-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; }
+    
+    /* ══════ FOOTER BLINDADO ══════ */
+    .footer-final {
+      margin-top: 40px;
+      padding-bottom: 20px;
+      text-align: center; 
+      width: 100%;
+      color: #888; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    .footer-final strong { color: #ffe14a; }
+
+    /* MODOS */
+    body.modo-dia { --bg-body: #e8e4ff; --bg-contenedor: #ffffff; --texto-body: #333; --sombra: rgba(168, 85, 247, 0.15); }
+    body.modo-dia header h1 { color: #a855f7; text-shadow: none; }
+    body.modo-dia header p { color: #333; }
+    body.modo-dia header p strong { color: #a855f7; }
+    body.modo-dia .controles { background-color: rgba(255, 255, 255, 0.95); border-color: #ddd; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    body.modo-dia .controles .velocidad { color: #333; }
+    body.modo-dia .modos button { color: #333; border-color: #ccc; background: #eee; }
+    body.modo-dia .modos button.on { background: #a855f7; color: #fff; border-color: #a855f7; }
+    body.modo-dia .footer-final { color: #666; }
+
+    body.modo-show { --bg-body: #000000; --bg-contenedor: #000000; --texto-body: #fff; --sombra: transparent; }
+    body.modo-show header img, body.modo-show header p { display: none; }
+    body.modo-show header h1 { color: #ffe14a; font-size: 1.4rem; margin-bottom: 0; }
+    body.modo-show .controles { background-color: #111; border-color: #333; box-shadow: none; }
+    body.modo-show .contenedor { border: none; box-shadow: none; }
+    body.modo-show .modos button { color: #888; border-color: #333; background: #111; }
+    body.modo-show .modos button.on { background: #ffe14a; color: #000; }
+    body.modo-show .footer-final { display: none; }
+    body.modo-show .seccion { filter: brightness(0.85); }
+
+    @media (max-width: 650px) {
+      .contenedor { padding: 15px 10px; }
+      .seccion { padding: 12px 12px; }
+      .linea-acordes { font-size: 0.95rem; gap: 6px; }
+      .etiqueta-v { font-size: 0.75rem; min-width: 26px; padding: 1px 5px; }
+      .prefix-slot { width: 45px; }
+      .acorde-paren { padding: 0 4px; font-size: 0.85rem; }
+      .letra-roja { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html" title="Volver al portal">
+      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\' viewBox=\'0 0 120 120\'><circle cx=\'60\' cy=\'60\' r=\'55\' fill=\'%23a855f7\' stroke=\'%23ffe14a\' stroke-width=\'4\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'60\' font-family=\'Georgia, serif\' font-weight=\'bold\' fill=\'white\'>D</text></svg>';" />
+    </a>
+    <h1>In My Place</h1>
+    <p><strong>BPM:</strong> ~138 · <strong>A</strong> · <strong style="color:#39ff88">Vel. óptima: 0.15x</strong></p>
+  </header>
+
+  <div class="modos">
+    <button data-modo="dia" onclick="cambiarModo('dia')">☀️ Día</button>
+    <button data-modo="noche" onclick="cambiarModo('noche')" class="on">🌙 Noche</button>
+    <button data-modo="show" onclick="cambiarModo('show')">🎤 Show</button>
+  </div>
+
+  <div class="controles">
+    <button onclick="toggleScroll()" id="btnPlay">▶ Iniciar</button>
+    <button onclick="cambiarVelocidad(-0.5)">➖➖</button>
+    <button onclick="cambiarVelocidad(-0.05)">➖</button>
+    <span class="velocidad" id="velDisplay">Vel: 1x</span>
+    <button onclick="cambiarVelocidad(0.05)">➕</button>
+    <button onclick="cambiarVelocidad(0.5)">➕➕</button>
+    <button onclick="resetScroll()">⟲ Reiniciar</button>
+    <button onclick="toggleFullscreen()">⛶ Pantalla</button>
+  </div>
+
+  <main class="contenedor" id="contenedor">
+    
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🥁 INTRO 8 COMPASES</span>
+    </section>
+
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🎸 INTRO TODOS</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+    </section>
+
+    <section class="seccion estrofa">
+      <span class="etiqueta">1️⃣ ESTROFA</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+    </section>
+
+    <section class="seccion coro">
+      <span class="etiqueta">🔥 CORO 1</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you wait for it?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you pay for it?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you wait for it</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde">(D~)e</span> <span class="acorde">E</span>
+      </div>
+    </section>
+
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🎸 TODOS</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+    </section>
+
+    <section class="seccion estrofa">
+      <span class="etiqueta">2️⃣ ESTROFA</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+    </section>
+
+    <section class="seccion coro">
+      <span class="etiqueta">🔥 CORO 2</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you wait for it?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you pay for it?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde-paso">&gt; 2 5 6 5 4 2</span>
+        <span class="letra-roja">Yeah, How long must you wait for it</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">D</span> <span class="acorde">D2</span> 
+        <span class="acorde">(A~)e</span> <span class="acorde">E</span>
+      </div>
+    </section>
+
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🎸 ONLY GTR</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+    </section>
+
+    <section class="seccion outro">
+      <span class="etiqueta">🏁 FINAL</span>
+      
+      <div class="linea-acordes" style="align-items: center;">
+        <span class="acorde-paren">[V1</span>
+        <span class="acorde">A</span> <span class="acorde">G#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span>
+      </div>
+      <div class="linea-acordes" style="align-items: center;">
+        <span class="acorde-paren"> V2</span>
+        <span class="acorde">A</span> <span class="acorde">F#2</span> <span class="acorde">C#</span> <span class="acorde">e2</span><span class="acorde-paren">]</span>
+      </div>
+
+      <div class="linea-acordes" style="margin-top: 10px;">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <div class="letra-block">
+          <span class="letra-roja">please, please, please</span>
+          <span class="letra-roja">Come back and sing to me</span>
+        </div>
+      </div>
+
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <div class="letra-block">
+          <span class="letra-roja">Come on and sing it out, now, now</span>
+        </div>
+      </div>
+
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <div class="letra-block">
+          <span class="letra-roja">Come on and sing it out</span>
+        </div>
+      </div>
+
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <div class="letra-block">
+          <span class="letra-roja">Come back and sing</span>
+        </div>
+      </div>
+
+      <div class="linea-acordes" style="margin-top: 15px;">
+        <span class="acorde">A</span>
+        <span class="caja-rosa">⤴️</span>
+        <span class="caja-rosa" style="color:#cc0000;">🚫</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="footer-final">
+    <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
+    <div style="margin-top: 25px;">
+      <p><strong>SAO - TOTAL FEST</strong></p>
+      <p>Guía de Bajo — "In My Place" | Apuntes de SAO</p>
+    </div>
+  </div>
+
+  <script>
+    function cambiarModo(modo) {
+      document.body.classList.remove('modo-dia', 'modo-show');
+      if (modo === 'dia') document.body.classList.add('modo-dia');
+      else if (modo === 'show') document.body.classList.add('modo-show');
+      document.querySelectorAll('.modos button').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.modo === modo);
+      });
+      localStorage.setItem('modo-guia', modo);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const modoGuardado = localStorage.getItem('modo-guia') || 'noche';
+      cambiarModo(modoGuardado);
+    });
+    let scrollActivo = false;
+    let velocidad = 1;
+    let intervaloScroll = null;
+    let acumuladorPixeles = 0; 
+    const btnPlay = document.getElementById('btnPlay');
+    const velDisplay = document.getElementById('velDisplay');
+    function toggleScroll() { if (scrollActivo) { detenerScroll(); } else { iniciarScroll(); } }
+    function iniciarScroll() {
+      scrollActivo = true; btnPlay.textContent = '⏸ Pausar';
+      btnPlay.style.background = 'linear-gradient(135deg, #ff6b6b, #8b0000)'; btnPlay.style.color = '#fff';
+      intervaloScroll = setInterval(() => {
+        acumuladorPixeles += velocidad;
+        if (acumuladorPixeles >= 1) { const mover = Math.floor(acumuladorPixeles); window.scrollBy(0, mover); acumuladorPixeles -= mover; }
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 5) { detenerScroll(); }
+      }, 20);
+    }
+    function detenerScroll() {
+      scrollActivo = false; clearInterval(intervaloScroll); btnPlay.textContent = '▶ Iniciar';
+      btnPlay.style.background = 'linear-gradient(135deg, #ffe14a, #ff8a3d)'; btnPlay.style.color = '#000';
+    }
+    function cambiarVelocidad(delta) {
+      velocidad += delta; if (velocidad < 0.01) velocidad = 0.01; if (velocidad > 10) velocidad = 10;
+      let textoVel = velocidad < 1 ? velocidad.toFixed(2) : velocidad;
+      velDisplay.textContent = 'Vel: ' + textoVel + 'x';
+      if (scrollActivo) { clearInterval(intervaloScroll); iniciarScroll(); btnPlay.textContent = '⏸ Pausar'; }
+    }
+    function resetScroll() { detenerScroll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => alert('No se pudo activar pantalla completa: ' + err.message)); } 
+      else { document.exitFullscreen(); }
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); toggleScroll(); }
+      if (e.code === 'ArrowUp') { e.preventDefault(); cambiarVelocidad(0.05); }
+      if (e.code === 'ArrowDown') { e.preventDefault(); cambiarVelocidad(-0.05); }
+      if (e.code === 'KeyR') { resetScroll(); }
+      if (e.code === 'KeyF') { toggleFullscreen(); }
+    });
+  </script>
+</body>
+</html>
