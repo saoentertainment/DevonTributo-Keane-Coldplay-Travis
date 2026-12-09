@@ -40,7 +40,7 @@
     header p { color: #00d9ff; font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; }
     header p strong { color: var(--texto-body); }
 
-    /* ══════ BOTÓN VOLVER (ESTO ES LO QUE FALTABA) ══════ */
+    /* ══════ BOTÓN VOLVER ══════ */
     .btn-volver {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
       padding: 10px 22px; background: rgba(255,255,255,.08); color: #fff;
@@ -132,9 +132,18 @@
     .letra-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; font-family: 'Consolas', monospace; font-size: 1.1rem; font-weight: 700; }
     .letra-block div { margin-bottom: 2px; }
 
-    footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 800px; border-top: 1px solid #222; padding-top: 20px;}
-    footer strong { color: #ffe14a; }
+    /* ══════ NUEVO FOOTER UNIFICADO ══════ */
+    .footer-final {
+      margin-top: 40px;
+      text-align: center; 
+      width: 100%;
+      color: #888; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    .footer-final strong { color: #ffe14a; }
 
+    /* MODOS */
     body.modo-dia { --bg-body: #e8e4ff; --bg-contenedor: #ffffff; --texto-body: #333; --sombra: rgba(168, 85, 247, 0.15); }
     body.modo-dia header h1 { color: #a855f7; text-shadow: none; }
     body.modo-dia header p { color: #333; }
@@ -143,7 +152,7 @@
     body.modo-dia .controles .velocidad { color: #333; }
     body.modo-dia .modos button { color: #333; border-color: #ccc; background: #eee; }
     body.modo-dia .modos button.on { background: #a855f7; color: #fff; border-color: #a855f7; }
-    body.modo-dia footer { color: #666; border-top-color: #ccc; }
+    body.modo-dia .footer-final { color: #666; }
 
     body.modo-show { --bg-body: #000000; --bg-contenedor: #000000; --texto-body: #fff; --sombra: transparent; }
     body.modo-show header img, body.modo-show header p { display: none; }
@@ -152,7 +161,7 @@
     body.modo-show .contenedor { border: none; box-shadow: none; }
     body.modo-show .modos button { color: #888; border-color: #333; background: #111; }
     body.modo-show .modos button.on { background: #ffe14a; color: #000; }
-    body.modo-show footer { display: none; }
+    body.modo-show .footer-final { display: none; }
     body.modo-show .seccion { filter: brightness(0.85); }
 
     @media (max-width: 650px) {
@@ -354,13 +363,13 @@
     </section>
   </main>
 
-  <!-- BOTÓN Y FOOTER JUNTOS -->
-  <div style="margin-top: auto; padding-top: 25px; text-align: center; width: 100%;">
+  <!-- NUEVO BLOQUE DE CIERRE UNIFICADO Y CENTRADO -->
+  <div class="footer-final">
     <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
-    <footer style="border: none; margin-top: 15px;">
+    <div style="margin-top: 25px;">
       <p><strong>SAO - TOTAL FEST</strong></p>
       <p>Guía de Bajo — "Fix You" | Apuntes de SAO</p>
-    </footer>
+    </div>
   </div>
 
   <script>
