@@ -12,12 +12,22 @@
   <style>
     /* ══════ ESTILOS BASE DE LA PLANTILLA ══════ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg-body: #0d0d0d;
+      --bg-contenedor: #1a1a1a;
+      --texto-body: #fff;
+      --sombra: rgba(255, 225, 74, 0.1);
+    }
+
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #0d0d0d; color: #000; line-height: 1.7;
+      background-color: var(--bg-body); color: #000; line-height: 1.7;
       padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+      transition: background-color 0.3s;
     }
-    header { text-align: center; margin-bottom: 20px; padding: 10px; }
+    
+    header { text-align: center; margin-bottom: 10px; padding: 10px; }
     header a { display: inline-block; text-decoration: none; }
     header img {
       max-width: 220px; width: 100%; height: auto; margin-bottom: 10px;
@@ -28,16 +38,19 @@
     header h1 { color: #ffe14a; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 225, 74, 0.4); }
     
     header p { color: #00d9ff; font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; }
-    header p strong { color: #fff; }
+    header p strong { color: var(--texto-body); }
 
-    .btn-volver {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
-      padding: 10px 22px; background: rgba(255,255,255,.08); color: #fff;
-      border: 2px solid rgba(255,255,255,.15); border-radius: 30px;
-      text-decoration: none; font-weight: 800; font-size: 0.85rem;
-      letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s ease;
+    /* ══════ MODOS DE PANTALLA ══════ */
+    .modos {
+      display: flex; gap: 8px; margin: 15px auto 20px; max-width: 400px; width: 100%; justify-content: center;
     }
-    .btn-volver:hover { background: #ff2d95; color: #fff; border-color: #ff2d95; transform: translateY(-2px); }
+    .modos button {
+      flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc;
+      background: rgba(255,255,255,0.1); color: #fff; font-weight: bold; cursor: pointer;
+      transition: all 0.2s; font-family: inherit; font-size: 0.8rem;
+    }
+    .modos button:hover { background: rgba(255,255,255,0.2); }
+    .modos button.on { background: #ffe14a; color: #000; border-color: #ffe14a; box-shadow: 0 0 10px rgba(255,225,74,0.4); }
 
     /* BARRA DE CONTROLES */
     .controles {
@@ -58,9 +71,9 @@
 
     /* CONTENEDOR PRINCIPAL */
     .contenedor {
-      width: 100%; max-width: 800px; background-color: #1a1a1a;
-      border-radius: 12px; padding: 25px; box-shadow: 0 0 25px rgba(255, 225, 74, 0.1);
-      border: 1px solid rgba(255,255,255,.05);
+      width: 100%; max-width: 800px; background-color: var(--bg-contenedor);
+      border-radius: 12px; padding: 25px; box-shadow: 0 0 25px var(--sombra);
+      border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
     }
 
     /* SECCIONES CON COLORES EXACTOS */
@@ -136,6 +149,30 @@
     footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 800px; border-top: 1px solid #222; padding-top: 20px;}
     footer strong { color: #ffe14a; }
 
+    /* ══════ ESTILOS DE MODO DÍA ══════ */
+    body.modo-dia { --bg-body: #e8e4ff; --bg-contenedor: #ffffff; --texto-body: #333; --sombra: rgba(168, 85, 247, 0.15); }
+    body.modo-dia header h1 { color: #a855f7; text-shadow: none; }
+    body.modo-dia header p { color: #333; }
+    body.modo-dia header p strong { color: #a855f7; }
+    body.modo-dia .controles { background-color: rgba(255, 255, 255, 0.95); border-color: #ddd; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    body.modo-dia .controles .velocidad { color: #333; }
+    body.modo-dia .modos button { color: #333; border-color: #ccc; background: #eee; }
+    body.modo-dia .modos button.on { background: #a855f7; color: #fff; border-color: #a855f7; }
+    body.modo-dia footer { color: #666; border-top-color: #ccc; }
+
+    /* ══════ ESTILOS DE MODO SHOW ══════ */
+    body.modo-show { --bg-body: #000000; --bg-contenedor: #000000; --texto-body: #fff; --sombra: transparent; }
+    body.modo-show header img, body.modo-show header p { display: none; } /* Oculta logo y bpm para no encandilar */
+    body.modo-show header h1 { color: #ffe14a; font-size: 1.4rem; margin-bottom: 0; }
+    body.modo-show .controles { background-color: #111; border-color: #333; box-shadow: none; }
+    body.modo-show .contenedor { border: none; box-shadow: none; }
+    body.modo-show .modos button { color: #888; border-color: #333; background: #111; }
+    body.modo-show .modos button.on { background: #ffe14a; color: #000; }
+    body.modo-show footer { display: none; }
+    
+    /* Atenuar brillo de las cajas en modo show */
+    body.modo-show .seccion { filter: brightness(0.85); }
+
     /* AJUSTES PARA CELULAR */
     @media (max-width: 650px) {
       .contenedor { padding: 15px 10px; }
@@ -161,6 +198,13 @@
     <p><strong>BPM:</strong> ~131 · <strong>D#</strong> · <strong style="color:#39ff88">Vel. óptima: 0.15x</strong></p>
   </header>
 
+  <!-- BOTONES DE MODO DÍA/NOCHE/SHOW -->
+  <div class="modos">
+    <button data-modo="dia" onclick="cambiarModo('dia')">☀️ Día</button>
+    <button data-modo="noche" onclick="cambiarModo('noche')" class="on">🌙 Noche</button>
+    <button data-modo="show" onclick="cambiarModo('show')">🎤 Show</button>
+  </div>
+
   <div class="controles">
     <button onclick="toggleScroll()" id="btnPlay">▶ Iniciar</button>
     <button onclick="cambiarVelocidad(-0.5)">➖➖</button>
@@ -169,14 +213,14 @@
     <button onclick="cambiarVelocidad(0.05)">➕</button>
     <button onclick="cambiarVelocidad(0.5)">➕➕</button>
     <button onclick="resetScroll()">⟲ Reiniciar</button>
-    <button onclick="toggleFullscreen()">⛶ Pantalla completa</button>
+    <button onclick="toggleFullscreen()">⛶ Pantalla</button>
   </div>
 
   <main class="contenedor" id="contenedor">
 
     <!-- INTRO 1 -->
     <section class="seccion intro">
-      <span class="etiqueta">🎵 INTRO 1 (PIANO X2)</span>
+      <span class="etiqueta">🎵 INTRO 1 (PIANO X 2)</span>
       <div class="linea-acordes">
         <span style="font-weight: bold; font-style: italic;">(Piano solo)</span>
       </div>
@@ -223,7 +267,7 @@
 
     <!-- FIG BAJO X2 -->
     <section class="seccion intro">
-      <span class="etiqueta">🎸 FIG BAJO x2</span>
+      <span class="etiqueta">🎸 FIG BAJO x 2</span>
       <div class="fig-bajo">
         <div class="fig-linea">
           <span class="acorde">D#</span>
@@ -292,7 +336,7 @@
 
     <!-- FIG BAJO CON CORO X2 -->
     <section class="seccion intro">
-      <span class="etiqueta">🎸 FIG BAJO CON CORO x2</span>
+      <span class="etiqueta">🎸 FIG BAJO CON CORO x 2</span>
       <div class="fig-bajo">
         <div class="fig-linea">
           <span class="acorde">D#</span>
@@ -321,11 +365,10 @@
       <div class="linea-acordes"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V3</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V4</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
       
-      <!-- ACÁ ESTÁ LA CORRECCIÓN DE LA FLECHA ⤴️ -->
-      <div class="linea-acordes" style="margin-top: 10px;">
-        <span class="etiqueta-v">V5</span>
+      <!-- CORRECCIÓN V4 CON LA FLECHA -->
+      <div class="linea-acordes" style="margin-top: 5px;">
+        <span class="etiqueta-v">V4</span>
         <span class="prefix-slot"></span>
         <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> 
         <span class="caja-rosa">D#</span>
@@ -334,27 +377,47 @@
       </div>
     </section>
 
-    <!-- FIG BAJO X2 (Repetición) -->
+    <!-- INTRO 1 (REPETICIÓN FINAL) -->
     <section class="seccion intro">
-      <span class="etiqueta">🎸 FIG BAJO x2</span>
-      <div class="fig-bajo">
-        <div class="fig-linea">
-          <span class="acorde">D#</span>
-          <span class="acorde-paren">(g#)</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">c</span>
-          <span class="acorde-paso">g#</span>
-          <span class="acorde-paso">g</span>
-          <span class="acorde-paso">g#</span>
-        </div>
-        <div class="fig-linea" style="color: #666;">
-          <span>1</span>
-          <span>455</span>
-          <span>565</span>
-          <span>43</span>
-          <span>4</span>
-        </div>
+      <span class="etiqueta">🎵 INTRO 1 (PIANO X 2)</span>
+      <div class="linea-acordes">
+        <span style="font-weight: bold; font-style: italic;">(Piano solo)</span>
+      </div>
+    </section>
+
+    <!-- FIG BAJO X2 (REPETICIÓN) -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎸 FIG BAJO x 2</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="acorde">D#</span>
+        <span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="acorde">D#</span>
+        <span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
+      </div>
+    </section>
+
+    <!-- FIG BAJO CON CORO X2 (REPETICIÓN) -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎸 FIG BAJO CON CORO x 2</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="acorde">D#</span>
+        <span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
+        <span class="letra-roja">CORO</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="acorde">D#</span>
+        <span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
+        <span class="letra-roja">CORO</span>
       </div>
     </section>
 
@@ -362,7 +425,7 @@
     <section class="seccion home">
       <span class="etiqueta">🏠 HOME WHERE I WANTED TO GO</span>
       
-      <div style="font-weight: bold; margin-bottom: 10px;">🎸 FIG BAJO x2</div>
+      <div style="font-weight: bold; margin-bottom: 10px;">🎸 FIG BAJO x 2</div>
       <div class="fig-bajo" style="background: rgba(255,255,255,0.4);">
         <div class="fig-linea">
           <span class="acorde">D#</span>
@@ -383,7 +446,7 @@
         </div>
       </div>
 
-      <div style="font-weight: bold; margin-top: 15px; margin-bottom: 10px;">🎸 FIG BAJO CON CORO x2</div>
+      <div style="font-weight: bold; margin-top: 15px; margin-bottom: 10px;">🎸 FIG BAJO CON CORO x 2</div>
       <div class="fig-bajo" style="background: rgba(255,255,255,0.4);">
         <div class="fig-linea">
           <span class="acorde">D#</span>
@@ -404,12 +467,9 @@
           <span>4</span>
         </div>
       </div>
-    </section>
 
-    <!-- SOLO MARCANDO -->
-    <section class="seccion home">
-      <span class="etiqueta" style="background-color: rgba(255,255,255,0.5);">SOLO MARCANDO</span>
-      <div class="linea-acordes" style="margin-top: 10px;">
+      <div style="font-weight: bold; margin-top: 20px; margin-bottom: 10px;">SOLO MARCANDO</div>
+      <div class="linea-acordes" style="margin-top: 5px;">
         <span class="acorde">D#</span>
         <span class="acorde">A#</span>
         <span class="acorde">A#</span>
@@ -431,6 +491,24 @@
   </footer>
 
   <script>
+    /* ══════ LÓGICA DE MODOS ══════ */
+    function cambiarModo(modo) {
+      document.body.classList.remove('modo-dia', 'modo-show');
+      if (modo === 'dia') document.body.classList.add('modo-dia');
+      else if (modo === 'show') document.body.classList.add('modo-show');
+      
+      document.querySelectorAll('.modos button').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.modo === modo);
+      });
+      localStorage.setItem('modo-guia', modo);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modoGuardado = localStorage.getItem('modo-guia') || 'noche';
+      cambiarModo(modoGuardado);
+    });
+
+    /* ══════ LÓGICA DE AUTO-SCROLL ══════ */
     let scrollActivo = false;
     let velocidad = 1;
     let intervaloScroll = null;
