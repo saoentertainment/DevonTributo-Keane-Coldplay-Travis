@@ -16,5 +16,6 @@ const GUIAS = {
   "keane-somewhere-only-we-know": ["bajo"],
   "coldplay-adventure-of-a-lifetime": ["bajo"],
   "coldplay-clocks": ["bajo"],
-  "coldplay-fix-you": ["bajo"]
+  "coldplay-fix-you": ["bajo"],
+  "coldplay-in-my-place": ["bajo"]  
 };
