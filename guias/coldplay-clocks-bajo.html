@@ -40,7 +40,7 @@
     header p { color: #00d9ff; font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; }
     header p strong { color: var(--texto-body); }
 
-    /* ══════ BOTÓN VOLVER (ESTO ES LO QUE FALTABA) ══════ */
+    /* ══════ BOTÓN VOLVER ══════ */
     .btn-volver {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
       padding: 10px 22px; background: rgba(255,255,255,.08); color: #fff;
@@ -86,7 +86,7 @@
       border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
     }
 
-    /* SECCIONES CON COLORES EXACTOS */
+    /* SECCIONES */
     .seccion { margin-bottom: 20px; padding: 15px 20px; border-radius: 8px; text-align: left; }
     .etiqueta {
       display: inline-block; font-size: 0.75rem; font-weight: 900;
@@ -100,7 +100,6 @@
     .coro { background-color: #ff6b6b; }
     .puente { background-color: #ffd966; }
     .outro { background-color: #f9a8d4; }
-    
     .you-are { background-color: #ffebd6; }
     .home { background-color: #f9a8d4; }
 
@@ -117,13 +116,11 @@
     }
 
     .prefix-slot { display: inline-flex; align-items: center; width: 60px; flex-shrink: 0; }
-
     .acorde-paren {
       background-color: #ffcccc; color: #cc0000; font-weight: 900;
       padding: 1px 6px; border-radius: 4px; border: 1px solid #ff6666;
       letter-spacing: 0.5px; white-space: nowrap;
     }
-
     .acorde { font-weight: 800; white-space: nowrap; }
     .acorde-paso {
       font-weight: 900; color: #0d5c2e; background-color: rgba(13, 92, 46, 0.15);
@@ -132,27 +129,23 @@
     .caja-rosa {
       background-color: #ffb6c1; border: 1.5px solid #ff2d95; padding: 1px 6px; border-radius: 4px; font-weight: 900; color: #000;
     }
-    
-    .texto-vp {
-      font-weight: 900; color: #0d5c2e; background-color: rgba(13, 92, 46, 0.1);
-      padding: 1px 8px; border-radius: 4px; border: 1px solid #0d5c2e;
-      font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; letter-spacing: 0.5px;
-    }
-
-    .linea-vacia { color: #666; letter-spacing: 2px; }
-    
     .letra-roja { color: #d10000; font-weight: 800; font-style: italic; white-space: nowrap; margin-left: 5px;}
     .letra-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; }
-    .text-under { font-size: 0.75rem; line-height: 1; margin-top: 4px; }
-    
-    .chord-col { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; }
     
     .fig-bajo { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; background: rgba(0,0,0,0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #555;}
     .fig-linea { display: flex; gap: 15px; font-family: 'Consolas', monospace; font-weight: 700; font-size: 1.05rem; color: #000; }
     .fig-linea span { min-width: 20px; }
 
-    footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 800px; border-top: 1px solid #222; padding-top: 20px;}
-    footer strong { color: #ffe14a; }
+    /* ══════ NUEVO FOOTER UNIFICADO ══════ */
+    .footer-final {
+      margin-top: 40px; /* Separación del contenido */
+      text-align: center; 
+      width: 100%;
+      color: #888; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    .footer-final strong { color: #ffe14a; }
 
     /* MODOS */
     body.modo-dia { --bg-body: #e8e4ff; --bg-contenedor: #ffffff; --texto-body: #333; --sombra: rgba(168, 85, 247, 0.15); }
@@ -163,7 +156,7 @@
     body.modo-dia .controles .velocidad { color: #333; }
     body.modo-dia .modos button { color: #333; border-color: #ccc; background: #eee; }
     body.modo-dia .modos button.on { background: #a855f7; color: #fff; border-color: #a855f7; }
-    body.modo-dia footer { color: #666; border-top-color: #ccc; }
+    body.modo-dia .footer-final { color: #666; }
 
     body.modo-show { --bg-body: #000000; --bg-contenedor: #000000; --texto-body: #fff; --sombra: transparent; }
     body.modo-show header img, body.modo-show header p { display: none; }
@@ -172,7 +165,7 @@
     body.modo-show .contenedor { border: none; box-shadow: none; }
     body.modo-show .modos button { color: #888; border-color: #333; background: #111; }
     body.modo-show .modos button.on { background: #ffe14a; color: #000; }
-    body.modo-show footer { display: none; }
+    body.modo-show .footer-final { display: none; }
     body.modo-show .seccion { filter: brightness(0.85); }
 
     @media (max-width: 650px) {
@@ -182,7 +175,6 @@
       .etiqueta-v { font-size: 0.75rem; min-width: 26px; padding: 1px 5px; }
       .prefix-slot { width: 45px; }
       .acorde-paren { padding: 0 4px; font-size: 0.85rem; }
-      .texto-vp { font-size: 0.75rem; padding: 1px 6px; }
       .letra-roja { font-size: 0.85rem; }
       .fig-linea { font-size: 0.9rem; gap: 10px; }
     }
@@ -192,6 +184,7 @@
 
   <header>
     <a href="../index.html" title="Volver al portal">
+      <!-- LOGO CON RESPALDO EN CASO DE ERROR -->
       <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
       <div style="display:none; width: 120px; height: 120px; background: linear-gradient(135deg,#ff2d95,#a855f7,#00d9ff); color:#fff; font-family:Georgia,serif; font-weight:900; font-size:2rem; align-items:center; justify-content:center; border-radius:50%; margin: 0 auto 10px; border: 3px solid #ffe14a; box-shadow: 0 0 20px rgba(255,45,149,0.5);">D</div>
     </a>
@@ -398,13 +391,13 @@
     </section>
   </main>
 
-  <!-- BOTÓN Y FOOTER JUNTOS -->
-  <div style="margin-top: auto; padding-top: 25px; text-align: center; width: 100%;">
+  <!-- NUEVO BLOQUE DE CIERRE UNIFICADO Y CENTRADO -->
+  <div class="footer-final">
     <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
-    <footer style="border: none; margin-top: 15px;">
+    <div style="margin-top: 25px;">
       <p><strong>SAO - TOTAL FEST</strong></p>
       <p>Guía de Bajo — "Clocks" | Apuntes de SAO</p>
-    </footer>
+    </div>
   </div>
 
   <script>
