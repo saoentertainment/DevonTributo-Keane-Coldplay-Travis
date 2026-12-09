@@ -17,5 +17,6 @@ const GUIAS = {
   "coldplay-adventure-of-a-lifetime": ["bajo"],
   "coldplay-clocks": ["bajo"],
   "coldplay-fix-you": ["bajo"],
-  "coldplay-in-my-place": ["bajo"]  
+  "coldplay-in-my-place": ["bajo"],
+  "coldplay-the-scientist": ["bajo"]
 };
