@@ -69,12 +69,11 @@
     .controles button:hover { transform: translateY(-2px); }
     .controles .velocidad { color: #fff; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; padding: 0 8px; }
 
-    /* CONTENEDOR PRINCIPAL */
+    /* CONTENEDOR PRINCIPAL (QUITAMOS FLEX-GROW) */
     .contenedor {
       width: 100%; max-width: 800px; background-color: var(--bg-contenedor);
       border-radius: 12px; padding: 25px; box-shadow: 0 0 25px var(--sombra);
       border: 1px solid rgba(255,255,255,.05); transition: background-color 0.3s;
-      flex-grow: 1; /* <-- ESTA ES LA MAGIA */
     }
 
     /* SECCIONES CON COLORES EXACTOS */
@@ -94,8 +93,8 @@
     .outro { background-color: #f9a8d4; }
     
     /* Colores Personalizados de Clocks */
-    .you-are { background-color: #ffebd6; } /* Naranja suave */
-    .home { background-color: #f9a8d4; }    /* Rosa suave */
+    .you-are { background-color: #ffebd6; }
+    .home { background-color: #f9a8d4; }
 
     /* ESTILOS DE ACORDES Y NOTAS */
     .linea-acordes { 
@@ -163,15 +162,13 @@
 
     /* ══════ ESTILOS DE MODO SHOW ══════ */
     body.modo-show { --bg-body: #000000; --bg-contenedor: #000000; --texto-body: #fff; --sombra: transparent; }
-    body.modo-show header img, body.modo-show header p { display: none; } /* Oculta logo y bpm para no encandilar */
+    body.modo-show header img, body.modo-show header p { display: none; }
     body.modo-show header h1 { color: #ffe14a; font-size: 1.4rem; margin-bottom: 0; }
     body.modo-show .controles { background-color: #111; border-color: #333; box-shadow: none; }
     body.modo-show .contenedor { border: none; box-shadow: none; }
     body.modo-show .modos button { color: #888; border-color: #333; background: #111; }
     body.modo-show .modos button.on { background: #ffe14a; color: #000; }
     body.modo-show footer { display: none; }
-    
-    /* Atenuar brillo de las cajas en modo show */
     body.modo-show .seccion { filter: brightness(0.85); }
 
     /* AJUSTES PARA CELULAR */
@@ -192,14 +189,13 @@
 
   <header>
     <a href="../index.html" title="Volver al portal">
-      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-      <div style="display:none; font-size:3rem; margin-bottom:10px;">DEVON</div>
+      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div style="display:none; width: 120px; height: 120px; background: linear-gradient(135deg,#ff2d95,#a855f7,#00d9ff); color:#fff; font-family:Georgia,serif; font-weight:900; font-size:2rem; align-items:center; justify-content:center; border-radius:50%; margin: 0 auto 10px; border: 3px solid #ffe14a; box-shadow: 0 0 20px rgba(255,45,149,0.5);">D</div>
     </a>
     <h1>Clocks</h1>
     <p><strong>BPM:</strong> ~131 · <strong>D#</strong> · <strong style="color:#39ff88">Vel. óptima: 0.15x</strong></p>
   </header>
 
-  <!-- BOTONES DE MODO DÍA/NOCHE/SHOW -->
   <div class="modos">
     <button data-modo="dia" onclick="cambiarModo('dia')">☀️ Día</button>
     <button data-modo="noche" onclick="cambiarModo('noche')" class="on">🌙 Noche</button>
@@ -218,7 +214,6 @@
   </div>
 
   <main class="contenedor" id="contenedor">
-
     <!-- INTRO 1 -->
     <section class="seccion intro">
       <span class="etiqueta">🎵 INTRO 1 (PIANO X 2)</span>
@@ -231,13 +226,11 @@
     <section class="seccion intro">
       <span class="etiqueta">🎵 INTRO 2 TODOS</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">f</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">f</span>
       </div>
     </section>
@@ -255,13 +248,11 @@
     <section class="seccion you-are">
       <span class="etiqueta">🎵 YOU ARE</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span>
       </div>
     </section>
@@ -271,21 +262,13 @@
       <span class="etiqueta">🎸 FIG BAJO x 2</span>
       <div class="fig-bajo">
         <div class="fig-linea">
-          <span class="acorde">D#</span>
-          <span class="acorde-paren">(g#)</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">c</span>
-          <span class="acorde-paso">g#</span>
-          <span class="acorde-paso">g</span>
-          <span class="acorde-paso">g#</span>
+          <span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+          <span class="acorde-paso">a#</span><span class="acorde-paso">a#</span>
+          <span class="acorde-paso">c</span><span class="acorde-paso">g#</span>
+          <span class="acorde-paso">g</span><span class="acorde-paso">g#</span>
         </div>
         <div class="fig-linea" style="color: #666;">
-          <span>1</span>
-          <span>455</span>
-          <span>565</span>
-          <span>43</span>
-          <span>4</span>
+          <span>1</span><span>455</span><span>565</span><span>43</span><span>4</span>
         </div>
       </div>
     </section>
@@ -295,19 +278,15 @@
       <span class="etiqueta">2️⃣ ESTROFA</span>
       <div class="linea-acordes"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">f</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">f</span></div>
-      
       <div class="linea-acordes" style="margin-top: 10px;">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <span class="letra-roja">Come out upon my seas</span>
           <span class="letra-roja">Cursed missed opportunities</span>
         </div>
       </div>
-      
       <div class="linea-acordes">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <div class="letra-block">
           <span class="letra-roja">Am I a part of the cure</span>
           <span class="letra-roja">Or am I part of the disease? Singin'</span>
@@ -320,18 +299,13 @@
       <span class="etiqueta">🎵 YOU ARE</span>
       <div class="linea-acordes"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span></div>
-      
       <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span>
-        <span class="letra-roja">CORO</span>
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span> <span class="letra-roja">CORO</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span>
-        <span class="letra-roja">CORO</span>
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span> <span class="letra-roja">CORO</span>
       </div>
     </section>
 
@@ -340,22 +314,14 @@
       <span class="etiqueta">🎸 FIG BAJO CON CORO x 2</span>
       <div class="fig-bajo">
         <div class="fig-linea">
-          <span class="acorde">D#</span>
-          <span class="acorde-paren">(g#)</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">c</span>
-          <span class="acorde-paso">g#</span>
-          <span class="acorde-paso">g</span>
-          <span class="acorde-paso">g#</span>
+          <span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+          <span class="acorde-paso">a#</span><span class="acorde-paso">a#</span>
+          <span class="acorde-paso">c</span><span class="acorde-paso">g#</span>
+          <span class="acorde-paso">g</span><span class="acorde-paso">g#</span>
           <span class="letra-roja" style="margin-left: 10px;">CORO</span>
         </div>
         <div class="fig-linea" style="color: #666;">
-          <span>1</span>
-          <span>455</span>
-          <span>565</span>
-          <span>43</span>
-          <span>4</span>
+          <span>1</span><span>455</span><span>565</span><span>43</span><span>4</span>
         </div>
       </div>
     </section>
@@ -366,39 +332,28 @@
       <div class="linea-acordes"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
       <div class="linea-acordes"><span class="etiqueta-v">V3</span><span class="prefix-slot"></span><span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde">C#</span> <span class="acorde-paso">g#</span></div>
-      
-      <!-- CORRECCIÓN V4 CON LA FLECHA -->
       <div class="linea-acordes" style="margin-top: 5px;">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> <span class="acorde-paso">f#</span> 
-        <span class="caja-rosa">D#</span>
-        <span class="caja-rosa">⤴️</span>
-        <span class="caja-rosa" style="color:#cc0000;">🚫</span>
+        <span class="caja-rosa">D#</span> <span class="caja-rosa">⤴️</span> <span class="caja-rosa" style="color:#cc0000;">🚫</span>
       </div>
     </section>
 
     <!-- INTRO 1 (REPETICIÓN FINAL) -->
     <section class="seccion intro">
       <span class="etiqueta">🎵 INTRO 1 (PIANO X 2)</span>
-      <div class="linea-acordes">
-        <span style="font-weight: bold; font-style: italic;">(Piano solo)</span>
-      </div>
+      <div class="linea-acordes"><span style="font-weight: bold; font-style: italic;">(Piano solo)</span></div>
     </section>
 
     <!-- FIG BAJO X2 (REPETICIÓN) -->
     <section class="seccion intro">
       <span class="etiqueta">🎸 FIG BAJO x 2</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="acorde">D#</span>
-        <span class="acorde-paren">(g#)</span>
+        <span class="etiqueta-v">V1</span><span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
         <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="acorde">D#</span>
-        <span class="acorde-paren">(g#)</span>
+        <span class="etiqueta-v">V2</span><span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
         <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
       </div>
     </section>
@@ -407,18 +362,12 @@
     <section class="seccion intro">
       <span class="etiqueta">🎸 FIG BAJO CON CORO x 2</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="acorde">D#</span>
-        <span class="acorde-paren">(g#)</span>
-        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
-        <span class="letra-roja">CORO</span>
+        <span class="etiqueta-v">V1</span><span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span> <span class="letra-roja">CORO</span>
       </div>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="acorde">D#</span>
-        <span class="acorde-paren">(g#)</span>
-        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span>
-        <span class="letra-roja">CORO</span>
+        <span class="etiqueta-v">V2</span><span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+        <span class="acorde-paso">a#</span> <span class="acorde-paso">a#</span> <span class="acorde-paso">c</span> <span class="acorde-paso">g#</span> <span class="acorde-paso">g</span> <span class="acorde-paso">g#</span> <span class="letra-roja">CORO</span>
       </div>
     </section>
 
@@ -429,105 +378,77 @@
       <div style="font-weight: bold; margin-bottom: 10px;">🎸 FIG BAJO x 2</div>
       <div class="fig-bajo" style="background: rgba(255,255,255,0.4);">
         <div class="fig-linea">
-          <span class="acorde">D#</span>
-          <span class="acorde-paren">(g#)</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">c</span>
-          <span class="acorde-paso">g#</span>
-          <span class="acorde-paso">g</span>
-          <span class="acorde-paso">g#</span>
+          <span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+          <span class="acorde-paso">a#</span><span class="acorde-paso">a#</span>
+          <span class="acorde-paso">c</span><span class="acorde-paso">g#</span>
+          <span class="acorde-paso">g</span><span class="acorde-paso">g#</span>
         </div>
         <div class="fig-linea" style="color: #666;">
-          <span>1</span>
-          <span>455</span>
-          <span>565</span>
-          <span>43</span>
-          <span>4</span>
+          <span>1</span><span>455</span><span>565</span><span>43</span><span>4</span>
         </div>
       </div>
 
       <div style="font-weight: bold; margin-top: 15px; margin-bottom: 10px;">🎸 FIG BAJO CON CORO x 2</div>
       <div class="fig-bajo" style="background: rgba(255,255,255,0.4);">
         <div class="fig-linea">
-          <span class="acorde">D#</span>
-          <span class="acorde-paren">(g#)</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">a#</span>
-          <span class="acorde-paso">c</span>
-          <span class="acorde-paso">g#</span>
-          <span class="acorde-paso">g</span>
-          <span class="acorde-paso">g#</span>
+          <span class="acorde">D#</span><span class="acorde-paren">(g#)</span>
+          <span class="acorde-paso">a#</span><span class="acorde-paso">a#</span>
+          <span class="acorde-paso">c</span><span class="acorde-paso">g#</span>
+          <span class="acorde-paso">g</span><span class="acorde-paso">g#</span>
           <span class="letra-roja" style="margin-left: 10px;">CORO</span>
         </div>
         <div class="fig-linea" style="color: #666;">
-          <span>1</span>
-          <span>455</span>
-          <span>565</span>
-          <span>43</span>
-          <span>4</span>
+          <span>1</span><span>455</span><span>565</span><span>43</span><span>4</span>
         </div>
       </div>
 
       <div style="font-weight: bold; margin-top: 20px; margin-bottom: 10px;">SOLO MARCANDO</div>
       <div class="linea-acordes" style="margin-top: 5px;">
-        <span class="acorde">D#</span>
-        <span class="acorde">A#</span>
-        <span class="acorde">A#</span>
-        <span class="acorde">F</span>
+        <span class="acorde">D#</span> <span class="acorde">A#</span> <span class="acorde">A#</span> <span class="acorde">F</span>
         <span style="font-size: 1.3rem; color: #00d9ff; margin-left: 5px;">♾️</span>
       </div>
     </section>
-
   </main>
 
-  <!-- BOTÓN VOLVER AL PORTAL (AL FINAL) -->
+  <!-- BOTÓN Y FOOTER JUNTOS PARA IRSE AL FONDO -->
   <div style="margin-top: auto; padding-top: 25px; text-align: center; width: 100%;">
     <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
+    <footer style="border: none;">
+      <p><strong>SAO - TOTAL FEST</strong></p>
+      <p>Guía de Bajo — "Clocks" | Apuntes de SAO</p>
+    </footer>
   </div>
 
-  <footer>
-    <p><strong>SAO - TOTAL FEST</strong></p>
-    <p>Guía de Bajo — "Clocks" | Apuntes de SAO</p>
-  </footer>
-
   <script>
-    /* ══════ LÓGICA DE MODOS ══════ */
     function cambiarModo(modo) {
       document.body.classList.remove('modo-dia', 'modo-show');
       if (modo === 'dia') document.body.classList.add('modo-dia');
       else if (modo === 'show') document.body.classList.add('modo-show');
-      
       document.querySelectorAll('.modos button').forEach(btn => {
         btn.classList.toggle('on', btn.dataset.modo === modo);
       });
       localStorage.setItem('modo-guia', modo);
     }
-
     document.addEventListener('DOMContentLoaded', () => {
       const modoGuardado = localStorage.getItem('modo-guia') || 'noche';
       cambiarModo(modoGuardado);
     });
 
-    /* ══════ LÓGICA DE AUTO-SCROLL ══════ */
     let scrollActivo = false;
     let velocidad = 1;
     let intervaloScroll = null;
     let acumuladorPixeles = 0; 
-    
     const btnPlay = document.getElementById('btnPlay');
     const velDisplay = document.getElementById('velDisplay');
 
     function toggleScroll() {
       if (scrollActivo) { detenerScroll(); } else { iniciarScroll(); }
     }
-
     function iniciarScroll() {
       scrollActivo = true;
       btnPlay.textContent = '⏸ Pausar';
       btnPlay.style.background = 'linear-gradient(135deg, #ff6b6b, #8b0000)';
       btnPlay.style.color = '#fff';
-      
       intervaloScroll = setInterval(() => {
         acumuladorPixeles += velocidad;
         if (acumuladorPixeles >= 1) {
@@ -540,7 +461,6 @@
         }
       }, 20);
     }
-
     function detenerScroll() {
       scrollActivo = false;
       clearInterval(intervaloScroll);
@@ -548,26 +468,22 @@
       btnPlay.style.background = 'linear-gradient(135deg, #ffe14a, #ff8a3d)';
       btnPlay.style.color = '#000';
     }
-
     function cambiarVelocidad(delta) {
       velocidad += delta;
       if (velocidad < 0.01) velocidad = 0.01; 
       if (velocidad > 10) velocidad = 10;
       let textoVel = velocidad < 1 ? velocidad.toFixed(2) : velocidad;
       velDisplay.textContent = 'Vel: ' + textoVel + 'x';
-      
       if (scrollActivo) {
         clearInterval(intervaloScroll);
         iniciarScroll(); 
         btnPlay.textContent = '⏸ Pausar'; 
       }
     }
-
     function resetScroll() {
       detenerScroll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(err => {
@@ -577,7 +493,6 @@
         document.exitFullscreen();
       }
     }
-
     document.addEventListener('keydown', (e) => {
       if (e.code === 'Space') { e.preventDefault(); toggleScroll(); }
       if (e.code === 'ArrowUp') { e.preventDefault(); cambiarVelocidad(0.05); }
@@ -586,6 +501,5 @@
       if (e.code === 'KeyF') { toggleFullscreen(); }
     });
   </script>
-
 </body>
 </html>
