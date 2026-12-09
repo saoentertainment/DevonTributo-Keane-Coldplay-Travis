@@ -1,16 +1,13 @@
 // sw.js - DEVON Tributo (Offline First)
-const CACHE_NAME = 'devon-cache-v9'; // Subimos la versión para forzar la actualización
+const CACHE_NAME = 'devon-cache-v10'; // Subimos a v10
 const urlsToCache = [
   './',
   './index.html',
   './guias.js',
   './logo-devon.jpg',
-  // ACÁ AGREGÁ TUS GUÍAS (muy importante para que funcionen offline)
   './guias/coldplay-adventure-of-a-lifetime-bajo.html',
   './guias/coldplay-clocks-bajo.html',
   './guias/coldplay-fix-you-bajo.html'
-  // Agregá las demás guías acá a medida que las vayas creando:
-  // './guias/coldplay-yellow-bajo.html',
 ];
 
 // Instalar y forzar a que se active de inmediato
@@ -42,11 +39,9 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request).then(response => {
-      // Si el archivo está en el caché, lo devuelve al instante (Offline)
       if (response) {
         return response;
       }
-      // Si no está, lo busca en internet y lo guarda para la próxima
       return fetch(event.request).then(res => {
         return caches.open(CACHE_NAME).then(cache => {
           cache.put(event.request, res.clone());
@@ -54,8 +49,7 @@ self.addEventListener('fetch', event => {
         });
       });
     }).catch(() => {
-      // Si falla todo y es una página HTML, podés devolver el index por defecto
-      // return caches.match('./index.html');
+      // Fallback
     })
   );
 });
