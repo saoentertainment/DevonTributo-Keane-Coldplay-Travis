@@ -7,7 +7,7 @@ const urlsToCache = [
   './logo-devon.jpg',
   // ACÁ AGREGÁ TUS GUÍAS (muy importante para que funcionen offline)
   './guias/coldplay-adventure-of-a-lifetime-bajo.html',
-  './guias/coldplay-clocks-bajo.html',      // <-- ¡OJO ACÁ! Faltaba esta coma
+  './guias/coldplay-clocks-bajo.html',
   './guias/coldplay-fix-you-bajo.html'
   // Agregá las demás guías acá a medida que las vayas creando:
   // './guias/coldplay-yellow-bajo.html',
