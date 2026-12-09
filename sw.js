@@ -1,5 +1,5 @@
 // sw.js - DEVON Tributo (Offline First)
-const CACHE_NAME = 'devon-cache-v10'; // Subimos a v10
+const CACHE_NAME = 'devon-cache-v11'; // Subimos a v11
 const urlsToCache = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const urlsToCache = [
   './guias/coldplay-clocks-bajo.html',
   './guias/coldplay-fix-you-bajo.html'
 ];
+
 
 // Instalar y forzar a que se active de inmediato
 self.addEventListener('install', event => {
