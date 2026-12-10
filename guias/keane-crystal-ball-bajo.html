@@ -166,11 +166,14 @@
     @media (max-width: 650px) {
       .contenedor { padding: 15px 10px; }
       .seccion { padding: 12px 12px; }
-      .linea-acordes { font-size: 0.95rem; gap: 6px; }
+      .linea-acordes { font-size: 0.95rem; }
       .etiqueta-v { font-size: 0.75rem; min-width: 26px; padding: 1px 5px; }
       .prefix-slot { width: 45px; }
       .acorde-paren { padding: 0 4px; font-size: 0.85rem; }
       .letra-roja { font-size: 0.85rem; }
+      /* Ajuste de espaciado para celular */
+      .linea-acordes[style*="gap: 25px"] { gap: 15px !important; }
+      .linea-acordes[style*="gap: 40px"] { gap: 25px !important; }
     }
   </style>
 </head>
@@ -206,11 +209,11 @@
     <!-- INTRO -->
     <section class="seccion intro">
       <span class="etiqueta">🎵 INTRO</span>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde-paso">f#(f)</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
       </div>
@@ -219,19 +222,19 @@
     <!-- 1 ESTROFA -->
     <section class="seccion estrofa">
       <span class="etiqueta">1️⃣ ESTROFA</span>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#(f)</span> <span class="acorde-paso">f#(f)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#(f)</span> <span class="acorde-paso">f#(f)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#</span> <span class="acorde">D#(C#)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#</span>
       </div>
@@ -240,34 +243,81 @@
     <!-- CORO 1 -->
     <section class="seccion coro">
       <span class="etiqueta">🔥 CORO 1</span>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
       </div>
     </section>
 
-    <!-- 2 ESTROFA -->
+    <!-- 2 ESTROFA (CON MÁS SEPARACIÓN) -->
     <section class="seccion estrofa">
       <span class="etiqueta">2️⃣ ESTROFA</span>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 40px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#(f)</span> <span class="acorde-paso">f#(f)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 40px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#(f)</span> <span class="acorde-paso">f#(f)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 40px;">
         <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde-paso">f#</span> <span class="acorde">D#(C#)</span>
       </div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 40px;">
         <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <span class="acorde">G#</span> <span class="acorde">A#</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#</span>
+      </div>
+    </section>
+
+    <!-- CORO 2 -->
+    <section class="seccion coro">
+      <span class="etiqueta">🔥 CORO 2</span>
+      
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
+        <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
+        <div class="letra-block" style="margin-top: 0;">
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
+          </div>
+          <div class="letra-roja" style="margin-left: 0;">Oh, crystal ball, crystal ball</div>
+          <div class="letra-roja" style="margin-left: 0;">Save us all, tell me life is beautiful</div>
+        </div>
+      </div>
+
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
+        <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
+        <div class="letra-block" style="margin-top: 0;">
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
+          </div>
+          <div class="letra-roja" style="margin-left: 0;">Mirror, mirror on the wall</div>
+        </div>
+      </div>
+
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
+        <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
+        <div class="letra-block" style="margin-top: 0;">
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
+          </div>
+          <div class="letra-roja" style="margin-left: 0;">Oh, crystal ball, hear my song</div>
+          <div class="letra-roja" style="margin-left: 0;">fading out, everything I know is wrong</div>
+        </div>
+      </div>
+
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
+        <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
+        <div class="letra-block" style="margin-top: 0;">
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
+          </div>
+          <div class="letra-roja" style="margin-left: 0;">So put me where I belong</div>
+        </div>
       </div>
     </section>
 
@@ -275,11 +325,15 @@
     <section class="seccion puente">
       <span class="etiqueta">🌉 PUENTE</span>
       
-      <div class="linea-acordes" style="align-items: flex-start;">
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">G#</span> <span class="acorde">C#</span> <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">A#</span></div>
-          <div><span class="acorde-paso">f#C#</span> <span class="acorde">D#</span></div>
+          <div style="display: flex; gap: 20px; margin-bottom: 5px;">
+            <span class="acorde">G#</span> <span class="acorde">C#</span> <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">A#</span>
+          </div>
+          <div style="display: flex; gap: 20px; margin-bottom: 10px; margin-left: 15px;">
+            <span class="acorde-paso">f#C#</span> <span class="acorde">D#</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">I don't know where I am</div>
           <div class="letra-roja" style="margin-left: 0;">And I don't really care</div>
           <div class="letra-roja" style="margin-left: 0;">And I don't really care</div>
@@ -287,11 +341,15 @@
         </div>
       </div>
 
-      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 20px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">A#</span></div>
-          <div><span class="acorde-paso">f#C#</span> <span class="acorde">D#</span></div>
+          <div style="display: flex; gap: 20px; margin-bottom: 5px;">
+            <span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">D#</span> <span class="acorde">G#</span> <span class="acorde-paso">f</span> <span class="acorde">A#</span>
+          </div>
+          <div style="display: flex; gap: 20px; margin-bottom: 10px; margin-left: 15px;">
+            <span class="acorde-paso">f#C#</span> <span class="acorde">D#</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">I fall upon the earth</div>
           <div class="letra-roja" style="margin-left: 0;">I call upon the air</div>
           <div class="letra-roja" style="margin-left: 0;">But all I get is the same old</div>
@@ -300,23 +358,27 @@
       </div>
     </section>
 
-    <!-- CORO 2 -->
+    <!-- CORO 3 (IGUAL AL CORO 2) -->
     <section class="seccion coro">
-      <span class="etiqueta">🔥 CORO 2</span>
+      <span class="etiqueta">🔥 CORO 3</span>
       
-      <div class="linea-acordes" style="align-items: flex-start;">
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
         <span class="etiqueta-v">V1</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span></div>
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">Oh, crystal ball, crystal ball</div>
           <div class="letra-roja" style="margin-left: 0;">Save us all, tell me life is beautiful</div>
         </div>
       </div>
 
-      <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
         <span class="etiqueta-v">V2</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span></div>
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">Mirror, mirror on the wall</div>
         </div>
       </div>
@@ -324,16 +386,20 @@
       <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
         <span class="etiqueta-v">V3</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span></div>
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#</span> <span class="acorde">D#(f)</span> <span class="acorde">A#(C#)</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">Oh, crystal ball, hear my song</div>
           <div class="letra-roja" style="margin-left: 0;">fading out, everything I know is wrong</div>
         </div>
       </div>
 
-      <div class="linea-acordes" style="align-items: flex-start; margin-top: 10px;">
+      <div class="linea-acordes" style="align-items: flex-start; margin-top: 15px;">
         <span class="etiqueta-v">V4</span><span class="prefix-slot"></span>
         <div class="letra-block" style="margin-top: 0;">
-          <div><span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span></div>
+          <div style="display: flex; gap: 25px; margin-bottom: 5px;">
+            <span class="acorde">F#</span> <span class="acorde">C#(A#)</span> <span class="acorde">D#(C#)</span> <span class="acorde">D#(C#)</span>
+          </div>
           <div class="letra-roja" style="margin-left: 0;">So put me where I belong</div>
         </div>
       </div>
@@ -343,14 +409,14 @@
     <section class="seccion outro">
       <span class="etiqueta">🏁 FINAL</span>
       
-      <div class="linea-acordes"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V3</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V4</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V5</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V6</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes"><span class="etiqueta-v">V7</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
-      <div class="linea-acordes">
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V1</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V2</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V3</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V4</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V5</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V6</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;"><span class="etiqueta-v">V7</span><span class="prefix-slot"></span><span class="acorde">F#</span> <span class="acorde">A#</span></div>
+      <div class="linea-acordes" style="gap: 25px;">
         <span class="etiqueta-v">V8</span><span class="prefix-slot"></span>
         <span class="acorde">F#</span> <span class="acorde">A#</span> <span class="acorde" style="text-decoration: underline;">A#</span>
       </div>
