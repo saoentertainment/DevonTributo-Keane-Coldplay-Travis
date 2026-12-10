@@ -973,11 +973,42 @@ function initialState(){
     letras: {},
     links: {},
     setlists: [
-      { id:'oficial', nombre:'Setlist Oficial', tipo:'oficial', fecha:'',
-        canciones:[...OFICIAL_IDS], checks:{} }
+      {
+        id: 'oficial', nombre: 'Setlist Oficial', tipo: 'oficial', fecha: '',
+        canciones: [...OFICIAL_IDS], checks: {}
+      },
+      // ⬇️ SETLIST FIJO ENSAYO UNICO ⬇️
+      {
+        id: 'ensayo-unico', 
+        nombre: 'ENSAYO UNICO', 
+        tipo: 'ensayo', 
+        fecha: '2026-12-21',
+        canciones: [
+          'coldplay-adventure-of-a-lifetime',
+          'coldplay-clocks',
+          'coldplay-fix-you',
+          'coldplay-in-my-place',
+          'coldplay-the-scientist',
+          'coldplay-trouble',
+          'coldplay-viva-la-vida',
+          'coldplay-yellow',
+          'keane-crystal-ball',
+          'keane-everybodys-changing',
+          'keane-is-it-any-wonder',
+          'keane-nothing-in-my-way',
+          'keane-somewhere-only-we-know',
+          'keane-this-is-the-last-time',
+          'travis-re-offender',
+          'travis-side',
+          'travis-sing',
+          'travis-the-beautiful-occupation',
+          'travis-turn',
+          'travis-why-does-it-always-rain-on-me'
+        ], 
+        checks: {}
+      }
+      // ⬆️ FIN DEL SETLIST FIJO ⬆️
     ]
-  };
-}
 
 let state = load();
 
