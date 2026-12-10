@@ -24,5 +24,6 @@ const GUIAS = {
   "keane-crystal-ball": ["bajo"],
   "keane-everybodys-changing": ["bajo"],
   "keane-is-it-any-wonder": ["bajo"],
-  "keane-nothing-in-my-way": ["bajo"]
+  "keane-nothing-in-my-way": ["bajo"],
+  "keane-this-is-the-last-time": ["bajo"]  
 };
