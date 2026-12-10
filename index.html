@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#12063a">
 <meta name="description" content="Portal de setlists, repertorio y guías del tributo a Keane, Coldplay y Travis.">
 
-<!-- ⚠️ CAMBIÁ ESTAS 4 LÍNEAS POR TUS DATOS REALES ⚠️ -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="DEVON · Tributo Keane Coldplay Travis" />
 <meta property="og:description" content="Portal de setlists, repertorio y guías del tributo a Keane, Coldplay y Travis." />
@@ -18,7 +17,6 @@
 <meta property="og:url" content="https://saoentertainment.github.io/DevonTributo-Keane-Coldplay-Travis/" />
 <meta property="og:site_name" content="DEVON" />
 
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="DEVON · Tributo Keane Coldplay Travis" />
 <meta name="twitter:description" content="Portal de setlists, repertorio y guías del tributo a Keane, Coldplay y Travis." />
@@ -33,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="DEVON">
 
 <style>
-/* ... (El CSS es exactamente el mismo que ya tenés, no hace falta que lo cambies) ... */
+/* ... (El CSS es exactamente el mismo que ya tenés) ... */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
 :root{
@@ -906,7 +904,7 @@ body.dia .footer strong{color:#b8860b;text-shadow:none}
   </div>
 </div>
 
-<script src="guias.js?v=2"></script>
+<script src="guias.js?v=3"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
    CANCIONES · 32 temas
@@ -1009,6 +1007,8 @@ function initialState(){
       }
       // ⬆️ FIN DEL SETLIST FIJO ⬆️
     ]
+  };
+}
 
 let state = load();
 
@@ -1445,7 +1445,6 @@ function copiarReporte(){
 
 function compartirReporteWhatsApp(){
   const txt = document.getElementById('reporte-texto').value;
-  // Usamos api.whatsapp.com que es más compatible y no rompe los emojis
   window.location.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(txt);
 }
 
@@ -1490,7 +1489,6 @@ function compartirAvance(){
     `👉 Importá mi avance abriendo este link:\n${url}\n\n` +
     `(O copiá el código y pegalo en la app).\n\nCódigo:\n${code}`;
 
-  // Usamos api.whatsapp.com que es más compatible y no rompe los emojis
   window.location.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(texto);
 }
 
