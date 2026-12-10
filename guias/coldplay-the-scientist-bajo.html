@@ -137,6 +137,14 @@
     .letra-roja { color: #d10000; font-weight: 800; font-style: italic; white-space: nowrap; margin-left: 5px;}
     .letra-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; margin-top: 5px; }
     
+    /* Estilo especial para la letra completa */
+    .letra-completa {
+      color: #111; font-family: 'Segoe UI', Arial, sans-serif; 
+      font-size: 1rem; line-height: 1.6; font-weight: 500;
+    }
+    .letra-completa p { margin-bottom: 4px; }
+    .letra-completa .espacio { height: 12px; }
+    
     /* ══════ FOOTER BLINDADO ══════ */
     .footer-final {
       margin-top: 40px;
@@ -178,6 +186,7 @@
       .prefix-slot { width: 45px; }
       .acorde-paren { padding: 0 4px; font-size: 0.85rem; }
       .letra-roja { font-size: 0.85rem; }
+      .letra-completa { font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -211,6 +220,35 @@
 
   <main class="contenedor" id="contenedor">
     
+    <!-- NUEVA SECCIÓN DE LETRA -->
+    <section class="seccion estrofa">
+      <span class="etiqueta">1️⃣🎙️🎹 ESTROFA</span>
+      <div class="linea-acordes" style="margin-bottom: 10px;">
+        <span style="font-weight: 900; color: #000; font-size: 0.9rem;">SOLO VOZ + PIANO</span>
+      </div>
+      <div class="letra-completa">
+        <p>Come up to meet you, tell you I'm sorry</p>
+        <p>You don't know how lovely you are</p>
+        <p>I had to find you, tell you I need you</p>
+        <p>And tell you I set you apart</p>
+        
+        <div class="espacio"></div>
+        
+        <p>Tell me your secrets and ask me your questions</p>
+        <p>Oh, let's go back to the start</p>
+        <p>Running in circles, coming up tails</p>
+        <p>Heads on a science apart</p>
+
+        <div class="espacio"></div>
+
+        <p>Nobody said it was easy</p>
+        <p>It's such a shame for us to part</p>
+        <p>Nobody said it was easy</p>
+        <p>No one ever said it would be this hard</p>
+        <p>Oh, take me back to the start</p>
+      </div>
+    </section>
+
     <!-- MARCANDO -->
     <section class="seccion intro">
       <span class="etiqueta">🎵 MARCANDO</span>
