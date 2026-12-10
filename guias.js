@@ -18,5 +18,6 @@ const GUIAS = {
   "coldplay-clocks": ["bajo"],
   "coldplay-fix-you": ["bajo"],
   "coldplay-in-my-place": ["bajo"],
-  "coldplay-the-scientist": ["bajo"]
+  "coldplay-the-scientist": ["bajo"],
+  "coldplay-trouble": ["bajo"]  
 };
