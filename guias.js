@@ -26,5 +26,6 @@ const GUIAS = {
   "keane-is-it-any-wonder": ["bajo"],
   "keane-nothing-in-my-way": ["bajo"],
   "keane-this-is-the-last-time": ["bajo"],
-  "travis-re-offender": ["bajo"]  
+  "travis-re-offender": ["bajo"],
+  "travis-side": ["bajo"]  
 };
