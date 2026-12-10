@@ -20,5 +20,6 @@ const GUIAS = {
   "coldplay-in-my-place": ["bajo"],
   "coldplay-the-scientist": ["bajo"],
   "coldplay-trouble": ["bajo"],
-  "coldplay-viva-la-vida": ["bajo"]
+  "coldplay-viva-la-vida": ["bajo"],
+  "keane-crystal-ball": ["bajo"]
 };
