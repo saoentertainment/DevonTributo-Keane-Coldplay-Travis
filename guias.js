@@ -29,5 +29,6 @@ const GUIAS = {
   "travis-re-offender": ["bajo"],
   "travis-side": ["bajo"],
   "travis-sing": ["bajo"],
-  "travis-the-beautiful-occupation": ["bajo"]  
+  "travis-the-beautiful-occupation": ["bajo"],
+  "travis-turn": ["bajo"]  
 };
