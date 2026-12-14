@@ -1,5 +1,5 @@
 // sw.js - DEVON Tributo (Offline First)
-const CACHE_NAME = 'devon-cache-v34'; // Subimos a v11
+const CACHE_NAME = 'devon-cache-v35'; // Subimos a v11
 const urlsToCache = [
   './',
   './index.html',
@@ -21,7 +21,8 @@ const urlsToCache = [
   './guias/keane-this-is-the-last-time-bajo.html',
   './guias/travis-re-offender-bajo.html',
   './guias/travis-side-bajo.html',
-  './guias/travis-sing-bajo.html'  
+  './guias/travis-sing-bajo.html',
+  './guias/travis-the-beautiful-occupation-bajo.html'  
 ];
 
 
