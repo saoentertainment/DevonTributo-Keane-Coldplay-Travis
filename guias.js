@@ -31,5 +31,6 @@ const GUIAS = {
   "travis-sing": ["bajo"],
   "travis-the-beautiful-occupation": ["bajo"],
   "travis-turn": ["bajo"],
-  "travis-why-does-it-always-rain-on-me": ["bajo"]  
+  "travis-why-does-it-always-rain-on-me": ["bajo"],
+  "keane-bedshaped": ["bajo"],  
 };
