@@ -31,7 +31,6 @@
 <meta name="apple-mobile-web-app-title" content="DEVON">
 
 <style>
-/* ... (El CSS es exactamente el mismo que ya tenés) ... */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
 :root{
@@ -907,10 +906,11 @@ body.dia .footer strong{color:#b8860b;text-shadow:none}
 <script src="guias.js?v=3"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
-   CANCIONES · 32 temas
+   CANCIONES · 33 temas (se agregó A Sky Full of Stars)
    ═══════════════════════════════════════════════════════════ */
 const CANCIONES = [
-  // ── COLDPLAY (12) ──
+  // ── COLDPLAY (13) ──
+  { id:'coldplay-a-sky-full-of-stars',     t:'A Sky Full of Stars', b:'Coldplay', bc:'cp' },
   { id:'coldplay-adventure-of-a-lifetime', t:'Adventure of a Lifetime', b:'Coldplay', bc:'cp' },
   { id:'coldplay-clocks',                  t:'Clocks', b:'Coldplay', bc:'cp' },
   { id:'coldplay-dont-panic',              t:"Don't Panic", b:'Coldplay', bc:'cp' },
@@ -957,7 +957,43 @@ const BAND_META = {
   Travis:   { emoji:'🌧️', dataBand:'tr' }
 };
 
-const OFICIAL_IDS = CANCIONES.map(s => s.id);
+/* ═══════════════════════════════════════════════════════════
+   SETLIST OFICIAL (32 temas) · sin cambios · se excluye
+   "A Sky Full of Stars" para no alterar el orden original
+   ═══════════════════════════════════════════════════════════ */
+const OFICIAL_IDS = CANCIONES
+  .filter(s => s.id !== 'coldplay-a-sky-full-of-stars')
+  .map(s => s.id);
+
+/* ═══════════════════════════════════════════════════════════
+   SETLIST FIJO · SHOW 26 DIC · KISS LOUNGE
+   20 temas en orden aprobado por Vado y Alex
+   ═══════════════════════════════════════════════════════════ */
+const SHOW_26DIC_IDS = [
+  // ── SHOW PRINCIPAL (6) ──
+  'coldplay-in-my-place',
+  'keane-is-it-any-wonder',
+  'travis-sing',
+  'coldplay-a-sky-full-of-stars',
+  'keane-this-is-the-last-time',
+  'travis-side',
+  // ── BLOQUE EMOTIVO (8) ──
+  'coldplay-fix-you',
+  'keane-crystal-ball',
+  'travis-turn',
+  'coldplay-viva-la-vida',
+  'keane-somewhere-only-we-know',
+  'coldplay-the-scientist',
+  'travis-why-does-it-always-rain-on-me',
+  'keane-bedshaped',
+  // ── ENCORE FINAL (6) ──
+  'coldplay-adventure-of-a-lifetime',
+  'keane-nothing-in-my-way',
+  'coldplay-yellow',
+  'coldplay-speed-of-sound',
+  'keane-everybodys-changing',
+  'coldplay-clocks'
+];
 
 /* ═══════════════════════════════════════════════════════════
    STATE
@@ -1004,6 +1040,15 @@ function initialState(){
           'travis-why-does-it-always-rain-on-me'
         ], 
         checks: {}
+      },
+      // ⬇️ SETLIST FIJO · SHOW 26 DIC · KISS LOUNGE ⬇️
+      {
+        id: 'show-26dic',
+        nombre: 'Show 26 Dic · Kiss Lounge',
+        tipo: 'show',
+        fecha: '2026-12-26',
+        canciones: [...SHOW_26DIC_IDS],
+        checks: {}
       }
       // ⬆️ FIN DEL SETLIST FIJO ⬆️
     ]
@@ -1018,12 +1063,26 @@ function load(){
     if (!raw) return initialState();
     const p = JSON.parse(raw);
     const base = initialState();
+    const setlists = Array.isArray(p.setlists) && p.setlists.length ? p.setlists : base.setlists;
+
+    // Migración: asegurar que exista el setlist del Show 26 Dic
+    if (!setlists.some(sl => sl.id === 'show-26dic')){
+      setlists.push({
+        id: 'show-26dic',
+        nombre: 'Show 26 Dic · Kiss Lounge',
+        tipo: 'show',
+        fecha: '2026-12-26',
+        canciones: [...SHOW_26DIC_IDS],
+        checks: {}
+      });
+    }
+
     return {
       v: 1,
       modo: p.modo || 'noche',
       letras: p.letras || {},
       links: p.links || {},
-      setlists: Array.isArray(p.setlists) && p.setlists.length ? p.setlists : base.setlists
+      setlists: setlists
     };
   } catch(e){ return initialState(); }
 }
@@ -1158,7 +1217,6 @@ function renderSongsList(songIds, sl){
     const tieneLinks = state.links[id] && (state.links[id].orig || state.links[id].live);
     const iconoLink = tieneLinks ? '🔗' : '📄';
     
-    // Verificamos si hay guía de bajo para esta canción
     const tieneGuia = typeof GUIAS !== 'undefined' && GUIAS[id] && GUIAS[id].includes('bajo');
     const btnGuia = tieneGuia ? `<a class="mini guia" href="guias/${id}-bajo.html" target="_blank" title="Guía de Bajo" style="padding:0; overflow:hidden; display:grid; place-items:center;"><img src="logo-devon.jpg" style="width:100%; height:100%; object-fit:cover;" alt="DEVON" onerror="this.style.display='none'; this.parentElement.innerHTML='🎸';"></a>` : '';
 
@@ -1201,6 +1259,9 @@ function renderDetail(){
   let songsHTML = '';
   if (!sl.canciones.length){
     songsHTML = '<div class="empty"><strong>Sin canciones todavía</strong>Tocá "Agregar canciones" para sumar temas del repertorio.</div>';
+  } else if (sl.id === 'show-26dic'){
+    // Show 26 Dic: se renderiza en el ORDEN EXACTO del concierto
+    songsHTML = renderSongsList(sl.canciones, sl);
   } else if (groups.length === 1){
     songsHTML = renderSongsList(groups[0].songs, sl);
   } else {
@@ -1245,7 +1306,7 @@ function renderDetail(){
     <div class="row" style="margin-top:14px">
       <button class="btn btn-prim2" onclick="abrirPicker()">➕ Agregar canciones</button>
       <button class="btn" style="background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;" onclick="abrirReporte()">📤 Reporte</button>
-      ${sl.tipo !== 'oficial' ? `<button class="btn btn-danger" onclick="borrarSetlist()">🗑️ Borrar</button>` : ''}
+      ${sl.tipo !== 'oficial' && sl.id !== 'show-26dic' ? `<button class="btn btn-danger" onclick="borrarSetlist()">🗑️ Borrar</button>` : ''}
     </div>
   `;
 }
@@ -1453,7 +1514,7 @@ function compartirReporteWhatsApp(){
    ═══════════════════════════════════════════════════════════ */
 function borrarSetlist(){
   const sl = getSL(currentSetlistId);
-  if (!sl || sl.tipo === 'oficial') return;
+  if (!sl || sl.tipo === 'oficial' || sl.id === 'show-26dic') return;
   if (!confirm('¿Borrar el setlist "' + sl.nombre + '"? No se puede deshacer.')) return;
   state.setlists = state.setlists.filter(s => s.id !== sl.id);
   save();
