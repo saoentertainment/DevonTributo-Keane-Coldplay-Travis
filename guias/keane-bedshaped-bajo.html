@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Keane · Bedshaped · Guía de Bajo · DEVON</title>
+<meta name="theme-color" content="#12063a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#05021a;
+  --card:rgba(16,8,56,.82);
+  --border:rgba(255,255,255,.12);
+  --ke:#00d9ff;
+  --pink:#ff2d95;
+  --yellow:#ffe14a;
+  --green:#39ff88;
+  --purple:#a855f7;
+  --text:#f5f5ff;
+  --sub:#b0a4d4;
+}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  min-height:100vh;color:var(--text);line-height:1.45;
+  padding:14px 10px 44px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0,217,255,.18), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(255,45,149,.15), transparent 45%),
+    linear-gradient(160deg,#05021a,#12063a 50%,#05021a);
+}
+.wrap{max-width:860px;margin:0 auto}
+.top{
+  background:linear-gradient(135deg,rgba(0,217,255,.16),rgba(18,6,58,.92));
+  border:1.5px solid var(--ke);border-radius:18px;padding:16px;
+  margin-bottom:14px;box-shadow:0 0 24px rgba(0,217,255,.22);
+}
+.kicker{font-size:.7rem;font-weight:900;letter-spacing:1.2px;color:var(--ke);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:1.45rem;margin:4px 0 6px;color:#fff}
+.meta{font-size:.78rem;color:var(--sub);font-weight:700}
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;
+}
+.legend span{
+  font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:20px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+}
+.sec{
+  border-radius:14px;padding:12px 14px;margin-bottom:12px;
+  border:1px solid var(--border);background:var(--card);
+  border-left:5px solid var(--ke);
+}
+.sec.intro{border-left-color:var(--ke)}
+.sec.estrofa{border-left-color:#4a8fe0;background:rgba(20,45,110,.45)}
+.sec.puente{border-left-color:var(--yellow);background:rgba(90,75,20,.35)}
+.sec.coro{border-left-color:var(--pink);background:rgba(120,25,75,.38)}
+.sec.final{border-left-color:#ff5c6c;background:rgba(140,20,30,.45)}
+.sec.synth{border-left-color:var(--purple);background:rgba(60,25,110,.40)}
+.sec h2{
+  font-size:.92rem;font-weight:900;letter-spacing:.4px;
+  margin-bottom:8px;color:#fff;display:flex;align-items:center;gap:6px;
+}
+.line{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:7px 9px;border-radius:9px;margin-bottom:5px;
+  background:rgba(0,0,0,.28);font-size:.88rem;
+}
+.v{
+  min-width:34px;font-weight:900;color:var(--sub);font-size:.76rem;
+}
+.chords{
+  display:flex;flex-wrap:wrap;gap:6px;font-weight:900;font-size:.92rem;
+}
+.chord{
+  padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);color:#fff;
+}
+.chord.c2{color:var(--yellow);border-color:rgba(255,225,74,.4)}
+.chord.mark{background:rgba(0,217,255,.22);border-color:var(--ke);color:var(--ke)}
+.chord.hi{background:rgba(255,225,74,.25);border-color:var(--yellow);color:var(--yellow)}
+.cue{
+  font-size:.82rem;font-weight:800;color:#ff8ac7;
+}
+.cue strong{color:#fff}
+.bass-note{
+  font-size:.72rem;color:var(--sub);margin-top:4px;
+  border-top:1px dashed rgba(255,255,255,.12);padding-top:5px;
+}
+.note{
+  background:rgba(0,0,0,.35);border:1px solid var(--border);
+  border-radius:12px;padding:12px 14px;font-size:.82rem;color:var(--sub);
+  margin-top:16px;
+}
+.note strong{color:var(--yellow)}
+.btn-back{
+  display:inline-block;margin-bottom:12px;padding:9px 16px;border-radius:30px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;font-weight:800;font-size:.8rem;
+}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  .btn-back,.legend{display:none}
+  .sec,.top{box-shadow:none;border-color:#999;background:#fff;color:#000}
+  .chord{background:#eee;color:#000;border-color:#999}
+  .line{background:#f5f5f5}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="btn-back" href="../index.html">← Volver al portal DEVON</a>
+
+  <header class="top">
+    <div class="kicker">DEVON · Tributo Keane</div>
+    <h1>Bedshaped · Guía de Bajo</h1>
+    <div class="meta">Álbum: Hopes and Fears · Tonalidad base: E Mayor / C#m · Afinación estándar (E A D G)</div>
+  </header>
+
+  <div class="legend">
+    <span>🎵 Intro / Synth</span>
+    <span>1️⃣ Estrofa</span>
+    <span>🌉 Puente</span>
+    <span>🔥 Coro</span>
+    <span>🏁 Coro Final</span>
+    <span>[j] = corte / salto de patrón</span>
+    <span>【A】 = variante A</span>
+    <span>👤 / 🎤 = entrada de voz</span>
+  </div>
+
+  <!-- FX -->
+  <section class="sec intro">
+    <h2>🎵 FX</h2>
+    <div class="line"><span class="v">FX</span><span class="cue">Entrada de ambiente / piano · el bajo espera señal o cuenta</span></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="sec intro">
+    <h2>🎵 INTRO</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">E</span><span class="chord c2">E2</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">E</span><span class="chord c2">E2</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+    <div class="bass-note">Bajo: raíz E → A → C# → B. Las variaciones “2” son el mismo acorde con patrón/octava alterna.</div>
+  </section>
+
+  <!-- ESTROFA 1 -->
+  <section class="sec estrofa">
+    <h2>1️⃣ ESTROFA 1</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">E</span>
+        <span class="chord mark">[j]</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">E</span><span class="chord c2">E2</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUENTE 1 -->
+  <section class="sec puente">
+    <h2>🌉 PUENTE</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">C#</span>
+        <span class="chord">G#</span>
+        <span class="chord">D#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORO 1 -->
+  <section class="sec coro">
+    <h2>🔥 CORO</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+        <span class="chord mark">[j]</span>
+        <span class="chord hi">【A】</span>
+        <span class="chord">👤</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V3</span>
+      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
+    </div>
+  </section>
+
+  <!-- ESTROFA 2 -->
+  <section class="sec estrofa">
+    <h2>2️⃣ ESTROFA 2</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">E</span>
+        <span class="chord mark">[j]</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">E</span><span class="chord c2">E2</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUENTE 2 -->
+  <section class="sec puente">
+    <h2>🌉 PUENTE</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">C#</span>
+        <span class="chord">G#</span>
+        <span class="chord">D#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORO 2 -->
+  <section class="sec coro">
+    <h2>🔥 CORO</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+        <span class="chord mark">[j]</span>
+        <span class="chord hi">【A】</span>
+        <span class="chord">👤</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V3</span>
+      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
+    </div>
+    <div class="line">
+      <span class="v">V4</span>
+      <span class="cue"><strong>I KNOW</strong></span>
+    </div>
+    <div class="line">
+      <span class="v">V5</span>
+      <span class="cue">🎵 🎹 <strong>ONLY PIANO</strong> · bajo sostiene / espera</span>
+    </div>
+  </section>
+
+  <!-- SYNTH AH AH AH -->
+  <section class="sec synth">
+    <h2>🎵 🎹 SYNTH AH AH AH</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">E</span><span class="chord c2">E2</span>
+        <span class="chord">A</span><span class="chord c2">A2</span>
+        <span class="chord">C#</span><span class="chord c2">C#2</span>
+        <span class="chord">B</span><span class="chord c2">B2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNTH SOLO -->
+  <section class="sec synth">
+    <h2>🎵 🎹 SYNTH SOLO</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORO FINAL -->
+  <section class="sec final">
+    <h2>🔥 🏁 CORO FINAL</h2>
+    <div class="line">
+      <span class="v">V1</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">E</span>
+        <span class="chord">C#</span>
+        <span class="chord">B</span>
+        <span class="chord mark">[j]</span>
+        <span class="chord hi">【A】</span>
+        <span class="chord">👤</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V2</span>
+      <div class="chords">
+        <span class="chord">F#</span>
+        <span class="chord">F#</span>
+        <span class="chord hi">E</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="v">V3</span>
+      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
+    </div>
+    <div class="line">
+      <span class="v">V4</span>
+      <span class="cue"><strong>I KNOW</strong></span>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Notas rápidas de bajo (afinación estándar):</strong><br>
+    E = cuerda A traste 7 (o E al aire) · A = E traste 5 · C# = A traste 4 · B = A traste 2 · G# = E traste 4 · D# = A traste 6 · F# = E traste 2.<br>
+    En “E2 / A2 / C#2 / B2”, mantener la raíz y aplicar la variación rítmica u octava que usen en el ensamble. En <strong>ONLY PIANO</strong> el bajo puede quedar en silencio o sostener nota pedal.
+  </div>
+
+</div>
+</body>
+</html>
