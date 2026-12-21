@@ -1,382 +1,522 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Keane · Bedshaped · Guía de Bajo · DEVON</title>
-<meta name="theme-color" content="#12063a">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg:#05021a;
-  --card:rgba(16,8,56,.82);
-  --border:rgba(255,255,255,.12);
-  --ke:#00d9ff;
-  --pink:#ff2d95;
-  --yellow:#ffe14a;
-  --green:#39ff88;
-  --purple:#a855f7;
-  --text:#f5f5ff;
-  --sub:#b0a4d4;
-}
-body{
-  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  min-height:100vh;color:var(--text);line-height:1.45;
-  padding:14px 10px 44px;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(0,217,255,.18), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(255,45,149,.15), transparent 45%),
-    linear-gradient(160deg,#05021a,#12063a 50%,#05021a);
-}
-.wrap{max-width:860px;margin:0 auto}
-.top{
-  background:linear-gradient(135deg,rgba(0,217,255,.16),rgba(18,6,58,.92));
-  border:1.5px solid var(--ke);border-radius:18px;padding:16px;
-  margin-bottom:14px;box-shadow:0 0 24px rgba(0,217,255,.22);
-}
-.kicker{font-size:.7rem;font-weight:900;letter-spacing:1.2px;color:var(--ke);text-transform:uppercase}
-h1{font-family:Georgia,serif;font-size:1.45rem;margin:4px 0 6px;color:#fff}
-.meta{font-size:.78rem;color:var(--sub);font-weight:700}
-.legend{
-  display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;
-}
-.legend span{
-  font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:20px;
-  background:rgba(255,255,255,.06);border:1px solid var(--border);
-}
-.sec{
-  border-radius:14px;padding:12px 14px;margin-bottom:12px;
-  border:1px solid var(--border);background:var(--card);
-  border-left:5px solid var(--ke);
-}
-.sec.intro{border-left-color:var(--ke)}
-.sec.estrofa{border-left-color:#4a8fe0;background:rgba(20,45,110,.45)}
-.sec.puente{border-left-color:var(--yellow);background:rgba(90,75,20,.35)}
-.sec.coro{border-left-color:var(--pink);background:rgba(120,25,75,.38)}
-.sec.final{border-left-color:#ff5c6c;background:rgba(140,20,30,.45)}
-.sec.synth{border-left-color:var(--purple);background:rgba(60,25,110,.40)}
-.sec h2{
-  font-size:.92rem;font-weight:900;letter-spacing:.4px;
-  margin-bottom:8px;color:#fff;display:flex;align-items:center;gap:6px;
-}
-.line{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:7px 9px;border-radius:9px;margin-bottom:5px;
-  background:rgba(0,0,0,.28);font-size:.88rem;
-}
-.v{
-  min-width:34px;font-weight:900;color:var(--sub);font-size:.76rem;
-}
-.chords{
-  display:flex;flex-wrap:wrap;gap:6px;font-weight:900;font-size:.92rem;
-}
-.chord{
-  padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.16);color:#fff;
-}
-.chord.c2{color:var(--yellow);border-color:rgba(255,225,74,.4)}
-.chord.mark{background:rgba(0,217,255,.22);border-color:var(--ke);color:var(--ke)}
-.chord.hi{background:rgba(255,225,74,.25);border-color:var(--yellow);color:var(--yellow)}
-.cue{
-  font-size:.82rem;font-weight:800;color:#ff8ac7;
-}
-.cue strong{color:#fff}
-.bass-note{
-  font-size:.72rem;color:var(--sub);margin-top:4px;
-  border-top:1px dashed rgba(255,255,255,.12);padding-top:5px;
-}
-.note{
-  background:rgba(0,0,0,.35);border:1px solid var(--border);
-  border-radius:12px;padding:12px 14px;font-size:.82rem;color:var(--sub);
-  margin-top:16px;
-}
-.note strong{color:var(--yellow)}
-.btn-back{
-  display:inline-block;margin-bottom:12px;padding:9px 16px;border-radius:30px;
-  background:rgba(255,255,255,.08);border:1px solid var(--border);
-  color:var(--text);text-decoration:none;font-weight:800;font-size:.8rem;
-}
-@media print{
-  body{background:#fff;color:#000;padding:0}
-  .btn-back,.legend{display:none}
-  .sec,.top{box-shadow:none;border-color:#999;background:#fff;color:#000}
-  .chord{background:#eee;color:#000;border-color:#999}
-  .line{background:#f5f5f5}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía DEVON · Bajo — Bedshaped</title>
+
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="apple-touch-icon" href="../icon.svg">
+  <meta name="theme-color" content="#12063a">
+
+  <style>
+    /* ══════ ESTILOS BASE DE LA PLANTILLA ══════ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0d0d0d; color: #000; line-height: 1.7;
+      padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+    }
+    header { text-align: center; margin-bottom: 20px; padding: 10px; }
+    header a { display: inline-block; text-decoration: none; }
+    header img {
+      max-width: 220px; width: 100%; height: auto; margin-bottom: 10px;
+      filter: drop-shadow(0 0 15px rgba(0, 217, 255, 0.5));
+      cursor: pointer; transition: transform 0.2s ease;
+    }
+    header img:hover { transform: scale(1.05); }
+    header h1 { color: #ffe14a; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 225, 74, 0.4); }
+    
+    header p { color: #00d9ff; font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; }
+    header p strong { color: #fff; }
+
+    .btn-volver {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      padding: 10px 22px; background: rgba(255,255,255,.08); color: #fff;
+      border: 2px solid rgba(255,255,255,.15); border-radius: 30px;
+      text-decoration: none; font-weight: 800; font-size: 0.85rem;
+      letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s ease;
+    }
+    .btn-volver:hover { background: #ff2d95; color: #fff; border-color: #ff2d95; transform: translateY(-2px); }
+
+    /* BARRA DE CONTROLES */
+    .controles {
+      position: sticky; top: 10px; z-index: 100;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      background-color: rgba(26, 26, 26, 0.95); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px); width: 100%; max-width: 800px; border: 1px solid rgba(255,255,255,.1);
+    }
+    .controles button {
+      background: linear-gradient(135deg, #ffe14a, #ff8a3d); color: #000;
+      border: none; padding: 10px 16px; border-radius: 8px;
+      font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s;
+      box-shadow: 0 2px 8px rgba(255, 225, 74, 0.3);
+    }
+    .controles button:hover { transform: translateY(-2px); }
+    .controles .velocidad { color: #fff; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; padding: 0 8px; }
+
+    /* CONTENEDOR PRINCIPAL */
+    .contenedor {
+      width: 100%; max-width: 800px; background-color: #1a1a1a;
+      border-radius: 12px; padding: 25px; box-shadow: 0 0 25px rgba(255, 225, 74, 0.1);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+
+    /* SECCIONES CON COLORES DE LA PLANTILLA */
+    .seccion { margin-bottom: 20px; padding: 15px 20px; border-radius: 8px; text-align: left; }
+    .etiqueta {
+      display: inline-block; font-size: 0.75rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px;
+      border-radius: 20px; margin-bottom: 12px; background-color: rgba(0, 0, 0, 0.25); color: #000;
+    }
+
+    .intro { background-color: #d3d3d3; }
+    .estrofa { background-color: #add8e6; }
+    .precoro { background-color: #b19cd9; }
+    .coro { background-color: #ff6b6b; }
+    .puente { background-color: #ffd966; }
+    .outro { background-color: #f9a8d4; }
+
+    /* LÍNEAS Y ACORDES */
+    .linea-acordes { 
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; 
+      margin: 8px 0; font-family: 'Consolas', monospace; font-size: 1.1rem; font-weight: 700; color: #000;
+    }
+    
+    .etiqueta-v {
+      font-weight: 900; color: #4a2000; background-color: #fbdab1;
+      padding: 2px 8px; border-radius: 4px; border: 1px solid #d2b48c;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.9rem;
+      display: inline-block; min-width: 32px; text-align: center; flex-shrink: 0;
+    }
+
+    .prefix-slot {
+      display: inline-flex; align-items: center; width: 60px; flex-shrink: 0;
+    }
+
+    .acorde-paren {
+      background-color: #ffcccc; color: #cc0000; font-weight: 900;
+      padding: 1px 6px; border-radius: 4px; border: 1px solid #ff6666;
+      letter-spacing: 0.5px; white-space: nowrap;
+    }
+
+    .acorde { font-weight: 800; white-space: nowrap; }
+    .acorde-paso {
+      font-weight: 900; color: #0d5c2e; background-color: rgba(13, 92, 46, 0.15);
+      padding: 1px 7px; border-radius: 5px; border: 1.5px solid #0d5c2e;
+    }
+    .caja-rosa {
+      background-color: #ffb6c1; border: 1.5px solid #ff2d95; padding: 1px 6px; border-radius: 4px; font-weight: 900; color: #000;
+    }
+    .flecha-up {
+      background-color: #2b7de9; border: 1.5px solid #1a5bb8; color: #fff;
+      padding: 1px 7px; border-radius: 4px; font-weight: 900; line-height: 1.2;
+    }
+    
+    .texto-vp {
+      font-weight: 900; color: #0d5c2e; background-color: rgba(13, 92, 46, 0.1);
+      padding: 1px 8px; border-radius: 4px; border: 1px solid #0d5c2e;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; letter-spacing: 0.5px;
+    }
+
+    .linea-vacia { color: #666; letter-spacing: 2px; }
+    
+    .letra-roja { color: #d10000; font-weight: 800; font-style: italic; white-space: nowrap; }
+    .text-under { font-size: 0.75rem; line-height: 1; margin-top: 4px; }
+    
+    .chord-col { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+    .lyrics-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; flex: 1; }
+    
+    footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 800px; border-top: 1px solid #222; padding-top: 20px;}
+    footer strong { color: #ffe14a; }
+
+    @media (max-width: 650px) {
+      .contenedor { padding: 15px 10px; }
+      .seccion { padding: 12px 12px; }
+      .linea-acordes { font-size: 0.95rem; gap: 6px; }
+      .etiqueta-v { font-size: 0.75rem; min-width: 26px; padding: 1px 5px; }
+      .prefix-slot { width: 45px; }
+      .acorde-paren { padding: 0 4px; font-size: 0.85rem; }
+      .texto-vp { font-size: 0.75rem; padding: 1px 6px; }
+      .text-under { font-size: 0.65rem; }
+      .letra-roja { font-size: 0.85rem; }
+      .lyrics-block { font-size: 0.9rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
 
-  <a class="btn-back" href="../index.html">← Volver al portal DEVON</a>
-
-  <header class="top">
-    <div class="kicker">DEVON · Tributo Keane</div>
-    <h1>Bedshaped · Guía de Bajo</h1>
-    <div class="meta">Álbum: Hopes and Fears · Tonalidad base: E Mayor / C#m · Afinación estándar (E A D G)</div>
+  <header>
+    <a href="../index.html" title="Volver al portal">
+      <img src="../logo-devon.jpg" alt="DEVON" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+      <div style="display:none; font-size:3rem; margin-bottom:10px;">DEVON</div>
+    </a>
+    <h1>Bedshaped</h1>
+    <p><strong>BPM:</strong> ~73 · <strong>E / C#m</strong> · <strong style="color:#39ff88">Vel. óptima: 0.20x</strong></p>
   </header>
 
-  <div class="legend">
-    <span>🎵 Intro / Synth</span>
-    <span>1️⃣ Estrofa</span>
-    <span>🌉 Puente</span>
-    <span>🔥 Coro</span>
-    <span>🏁 Coro Final</span>
-    <span>[j] = corte / salto de patrón</span>
-    <span>【A】 = variante A</span>
-    <span>👤 / 🎤 = entrada de voz</span>
+  <div class="controles">
+    <button onclick="toggleScroll()" id="btnPlay">▶ Iniciar</button>
+    <button onclick="cambiarVelocidad(-0.5)">➖➖</button>
+    <button onclick="cambiarVelocidad(-0.05)">➖</button>
+    <span class="velocidad" id="velDisplay">Vel: 1x</span>
+    <button onclick="cambiarVelocidad(0.05)">➕</button>
+    <button onclick="cambiarVelocidad(0.5)">➕➕</button>
+    <button onclick="resetScroll()">⟲ Reiniciar</button>
+    <button onclick="toggleFullscreen()">⛶ Pantalla completa</button>
   </div>
 
-  <!-- FX -->
-  <section class="sec intro">
-    <h2>🎵 FX</h2>
-    <div class="line"><span class="v">FX</span><span class="cue">Entrada de ambiente / piano · el bajo espera señal o cuenta</span></div>
-  </section>
+  <main class="contenedor" id="contenedor">
 
-  <!-- INTRO -->
-  <section class="sec intro">
-    <h2>🎵 INTRO</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">E</span><span class="chord c2">E2</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+    <!-- FX -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 FX</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">FX</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">Entrada de ambiente / piano · esperar señal</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">E</span><span class="chord c2">E2</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
-      </div>
-    </div>
-    <div class="bass-note">Bajo: raíz E → A → C# → B. Las variaciones “2” son el mismo acorde con patrón/octava alterna.</div>
-  </section>
+    </section>
 
-  <!-- ESTROFA 1 -->
-  <section class="sec estrofa">
-    <h2>1️⃣ ESTROFA 1</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">E</span>
-        <span class="chord mark">[j]</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+    <!-- INTRO -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 INTRO</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">e</span>
+        <span class="acorde">e2</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">E</span><span class="chord c2">E2</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">e</span>
+        <span class="acorde">e2</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PUENTE 1 -->
-  <section class="sec puente">
-    <h2>🌉 PUENTE</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">C#</span>
-        <span class="chord">G#</span>
-        <span class="chord">D#</span>
-        <span class="chord">B</span>
+    <!-- ESTROFA 1 -->
+    <section class="seccion estrofa">
+      <span class="etiqueta">1️⃣ ESTROFA</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"><span class="flecha-up" title="Flecha hacia arriba">↑</span></span>
+        <span class="acorde">e</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
       </div>
-    </div>
-  </section>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">e</span>
+        <span class="acorde">e2</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
+      </div>
+    </section>
 
-  <!-- CORO 1 -->
-  <section class="sec coro">
-    <h2>🔥 CORO</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
+    <!-- PUENTE 1 -->
+    <section class="seccion puente">
+      <span class="etiqueta">🌉 PUENTE</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">C#</span>
+        <span class="acorde">G#</span>
+        <span class="acorde">D#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
-        <span class="chord mark">[j]</span>
-        <span class="chord hi">【A】</span>
-        <span class="chord">👤</span>
-      </div>
-    </div>
-    <div class="line">
-      <span class="v">V3</span>
-      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
-    </div>
-  </section>
+    </section>
 
-  <!-- ESTROFA 2 -->
-  <section class="sec estrofa">
-    <h2>2️⃣ ESTROFA 2</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">E</span>
-        <span class="chord mark">[j]</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+    <!-- CORO 1 -->
+    <section class="seccion coro">
+      <span class="etiqueta">🔥 CORO</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">E</span><span class="chord c2">E2</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
+        <span class="flecha-up" title="Flecha hacia arriba">↑</span>
+        <span class="acorde-paso">【A】</span>
+        <span class="acorde">👤</span>
       </div>
-    </div>
-  </section>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span>
+        <span class="prefix-slot"></span>
+        <span class="letra-roja">🎤 What do I know?</span>
+      </div>
+    </section>
 
-  <!-- PUENTE 2 -->
-  <section class="sec puente">
-    <h2>🌉 PUENTE</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">C#</span>
-        <span class="chord">G#</span>
-        <span class="chord">D#</span>
-        <span class="chord">B</span>
+    <!-- ESTROFA 2 -->
+    <section class="seccion estrofa">
+      <span class="etiqueta">2️⃣ ESTROFA</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"><span class="flecha-up" title="Flecha hacia arriba">↑</span></span>
+        <span class="acorde">e</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
       </div>
-    </div>
-  </section>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">e</span>
+        <span class="acorde">e2</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
+      </div>
+    </section>
 
-  <!-- CORO 2 -->
-  <section class="sec coro">
-    <h2>🔥 CORO</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
+    <!-- PUENTE 2 -->
+    <section class="seccion puente">
+      <span class="etiqueta">🌉 PUENTE</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">C#</span>
+        <span class="acorde">G#</span>
+        <span class="acorde">D#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
-        <span class="chord mark">[j]</span>
-        <span class="chord hi">【A】</span>
-        <span class="chord">👤</span>
-      </div>
-    </div>
-    <div class="line">
-      <span class="v">V3</span>
-      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
-    </div>
-    <div class="line">
-      <span class="v">V4</span>
-      <span class="cue"><strong>I KNOW</strong></span>
-    </div>
-    <div class="line">
-      <span class="v">V5</span>
-      <span class="cue">🎵 🎹 <strong>ONLY PIANO</strong> · bajo sostiene / espera</span>
-    </div>
-  </section>
+    </section>
 
-  <!-- SYNTH AH AH AH -->
-  <section class="sec synth">
-    <h2>🎵 🎹 SYNTH AH AH AH</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">E</span><span class="chord c2">E2</span>
-        <span class="chord">A</span><span class="chord c2">A2</span>
-        <span class="chord">C#</span><span class="chord c2">C#2</span>
-        <span class="chord">B</span><span class="chord c2">B2</span>
+    <!-- CORO 2 -->
+    <section class="seccion coro">
+      <span class="etiqueta">🔥 CORO</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-  </section>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
+        <span class="flecha-up" title="Flecha hacia arriba">↑</span>
+        <span class="acorde-paso">【A】</span>
+        <span class="acorde">👤</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span>
+        <span class="prefix-slot"></span>
+        <span class="letra-roja">🎤 What do I know?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span>
+        <span class="prefix-slot"></span>
+        <span class="letra-roja">I KNOW</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V5</span>
+        <span class="prefix-slot"></span>
+        <span class="texto-vp">🎵 🎹 ONLY PIANO</span>
+      </div>
+    </section>
 
-  <!-- SYNTH SOLO -->
-  <section class="sec synth">
-    <h2>🎵 🎹 SYNTH SOLO</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
+    <!-- SYNTH AH AH AH -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🎹 SYNTH AH AH AH</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">e</span>
+        <span class="acorde">e2</span>
+        <span class="acorde">A</span>
+        <span class="acorde">A2</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">C#2</span>
+        <span class="acorde">B</span>
+        <span class="acorde">B2</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CORO FINAL -->
-  <section class="sec final">
-    <h2>🔥 🏁 CORO FINAL</h2>
-    <div class="line">
-      <span class="v">V1</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">E</span>
-        <span class="chord">C#</span>
-        <span class="chord">B</span>
-        <span class="chord mark">[j]</span>
-        <span class="chord hi">【A】</span>
-        <span class="chord">👤</span>
+    <!-- SYNTH SOLO -->
+    <section class="seccion intro">
+      <span class="etiqueta">🎵 🎹 SYNTH SOLO</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V2</span>
-      <div class="chords">
-        <span class="chord">F#</span>
-        <span class="chord">F#</span>
-        <span class="chord hi">E</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
       </div>
-    </div>
-    <div class="line">
-      <span class="v">V3</span>
-      <span class="cue">🎤 <strong>“What do I know?”</strong></span>
-    </div>
-    <div class="line">
-      <span class="v">V4</span>
-      <span class="cue"><strong>I KNOW</strong></span>
-    </div>
-  </section>
+    </section>
 
-  <div class="note">
-    <strong>Notas rápidas de bajo (afinación estándar):</strong><br>
-    E = cuerda A traste 7 (o E al aire) · A = E traste 5 · C# = A traste 4 · B = A traste 2 · G# = E traste 4 · D# = A traste 6 · F# = E traste 2.<br>
-    En “E2 / A2 / C#2 / B2”, mantener la raíz y aplicar la variación rítmica u octava que usen en el ensamble. En <strong>ONLY PIANO</strong> el bajo puede quedar en silencio o sostener nota pedal.
+    <!-- CORO FINAL -->
+    <section class="seccion outro">
+      <span class="etiqueta">🔥 🏁 CORO FINAL</span>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V1</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">E</span>
+        <span class="acorde">C#</span>
+        <span class="acorde">B</span>
+        <span class="flecha-up" title="Flecha hacia arriba">↑</span>
+        <span class="acorde-paso">【A】</span>
+        <span class="acorde">👤</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V2</span>
+        <span class="prefix-slot"></span>
+        <span class="acorde">F#</span>
+        <span class="acorde">F#</span>
+        <span class="acorde-paso">E</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V3</span>
+        <span class="prefix-slot"></span>
+        <span class="letra-roja">🎤 What do I know?</span>
+      </div>
+      <div class="linea-acordes">
+        <span class="etiqueta-v">V4</span>
+        <span class="prefix-slot"></span>
+        <span class="letra-roja">I KNOW</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div style="margin-top: 25px; text-align: center; width: 100%;">
+    <a class="btn-volver" href="../index.html">🏠 Volver al portal</a>
   </div>
 
-</div>
+  <footer>
+    <p><strong>SAO - TOTAL FEST</strong></p>
+    <p>Guía de Bajo — "Bedshaped" | Apuntes de SAO</p>
+  </footer>
+
+  <script>
+    let scrollActivo = false;
+    let velocidad = 1;
+    let intervaloScroll = null;
+    let acumuladorPixeles = 0; 
+    
+    const btnPlay = document.getElementById('btnPlay');
+    const velDisplay = document.getElementById('velDisplay');
+
+    function toggleScroll() {
+      if (scrollActivo) { detenerScroll(); } else { iniciarScroll(); }
+    }
+
+    function iniciarScroll() {
+      scrollActivo = true;
+      btnPlay.textContent = '⏸ Pausar';
+      btnPlay.style.background = 'linear-gradient(135deg, #ff6b6b, #8b0000)';
+      btnPlay.style.color = '#fff';
+      
+      intervaloScroll = setInterval(() => {
+        acumuladorPixeles += velocidad;
+        if (acumuladorPixeles >= 1) {
+          const mover = Math.floor(acumuladorPixeles);
+          window.scrollBy(0, mover);
+          acumuladorPixeles -= mover;
+        }
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 5) {
+          detenerScroll();
+        }
+      }, 20);
+    }
+
+    function detenerScroll() {
+      scrollActivo = false;
+      clearInterval(intervaloScroll);
+      btnPlay.textContent = '▶ Iniciar';
+      btnPlay.style.background = 'linear-gradient(135deg, #ffe14a, #ff8a3d)';
+      btnPlay.style.color = '#000';
+    }
+
+    function cambiarVelocidad(delta) {
+      velocidad += delta;
+      if (velocidad < 0.01) velocidad = 0.01; 
+      if (velocidad > 10) velocidad = 10;
+      let textoVel = velocidad < 1 ? velocidad.toFixed(2) : velocidad;
+      velDisplay.textContent = 'Vel: ' + textoVel + 'x';
+      
+      if (scrollActivo) {
+        clearInterval(intervaloScroll);
+        iniciarScroll(); 
+        btnPlay.textContent = '⏸ Pausar'; 
+      }
+    }
+
+    function resetScroll() {
+      detenerScroll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alert('No se pudo activar pantalla completa: ' + err.message);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); toggleScroll(); }
+      if (e.code === 'ArrowUp') { e.preventDefault(); cambiarVelocidad(0.05); }
+      if (e.code === 'ArrowDown') { e.preventDefault(); cambiarVelocidad(-0.05); }
+      if (e.code === 'KeyR') { resetScroll(); }
+      if (e.code === 'KeyF') { toggleFullscreen(); }
+    });
+  </script>
+
 </body>
 </html>
