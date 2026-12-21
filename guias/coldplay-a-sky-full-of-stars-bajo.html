@@ -75,39 +75,42 @@
     .todos { background-color: #e6e6e6; }
     .puente { background-color: #ffd966; }
 
-    /* SUBTÍTULO INTERNO (ej: BASS MARCANDO) */
+    /* SUBTÍTULO INTERNO */
     .sub-titulo {
       font-size: 0.92rem; font-weight: 900; text-transform: uppercase;
       letter-spacing: 0.8px; color: #111; margin: 14px 0 8px;
       padding-bottom: 4px; border-bottom: 2px solid rgba(0,0,0,0.18);
     }
 
-    /* LÍNEAS Y ACORDES: UNA SOLA LÍNEA POR RENGLÓN */
+    /* LÍNEAS Y ACORDES: UNA SOLA LÍNEA POR RENGLÓN, CON AIRE */
     .linea-acordes { 
       display: flex; flex-wrap: nowrap; align-items: center; 
-      gap: 10px;
-      margin: 9px 0; font-family: 'Consolas', monospace; 
-      font-size: 1.05rem; font-weight: 700; color: #000;
+      gap: 12px;
+      margin: 12px 0; font-family: 'Consolas', monospace; 
+      font-size: 1.08rem; font-weight: 700; color: #000;
       white-space: nowrap;
     }
     
     .etiqueta-v {
       font-weight: 900; color: #4a2000; background-color: #fbdab1;
-      padding: 2px 7px; border-radius: 4px; border: 1px solid #d2b48c;
-      font-family: 'Segoe UI', sans-serif; font-size: 0.82rem;
-      display: inline-block; min-width: 30px; text-align: center; flex-shrink: 0;
+      padding: 3px 8px; border-radius: 4px; border: 1px solid #d2b48c;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.84rem;
+      display: inline-block; min-width: 32px; text-align: center; flex-shrink: 0;
+      margin-right: 4px; /* aire extra respecto de la primera nota */
     }
 
     .prefix-slot {
       display: inline-flex; align-items: center; flex-shrink: 0;
     }
-    /* El truco: si está vacío, no ocupa espacio */
     .prefix-slot:empty { display: none; }
 
-    .acorde { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+    .acorde { 
+      font-weight: 800; white-space: nowrap; flex-shrink: 0; 
+      padding: 1px 1px;
+    }
     .acorde-paren {
       background-color: #ffcccc; color: #cc0000; font-weight: 900;
-      padding: 1px 6px; border-radius: 4px; border: 1px solid #ff6666;
+      padding: 2px 7px; border-radius: 4px; border: 1px solid #ff6666;
       letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0;
       font-size: 0.92em;
     }
@@ -115,17 +118,17 @@
     /* CAJITA NARANJA PARA D# D# */
     .caja-naranja {
       background-color: #ffe0c2; border: 1.5px solid #e67e22;
-      padding: 1px 8px; border-radius: 5px; font-weight: 900;
-      color: #000; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+      padding: 2px 10px; border-radius: 5px; font-weight: 900;
+      color: #000; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px;
       flex-shrink: 0;
     }
 
     /* FLECHAS AZULES */
     .flecha-box {
       display: inline-grid; place-items: center;
-      width: 22px; height: 22px; border-radius: 4px;
+      width: 24px; height: 24px; border-radius: 4px;
       background-color: #2b7de9; border: 1.5px solid #1a5bb8;
-      color: #fff; font-size: 0.78rem; font-weight: 900; line-height: 1;
+      color: #fff; font-size: 0.82rem; font-weight: 900; line-height: 1;
       flex-shrink: 0;
     }
 
@@ -137,7 +140,7 @@
       text-underline-offset: 4px;
     }
 
-    .indent-line { padding-left: 38px; }
+    .indent-line { padding-left: 40px; }
 
     /* LETRAS */
     .lyrics-block {
@@ -155,30 +158,30 @@
     footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 860px; border-top: 1px solid #222; padding-top: 20px;}
     footer strong { color: #ffe14a; }
 
-    /* AJUSTES PARA CELULAR: compactar sin que salte de línea */
+    /* CELULAR: compactar un poco pero manteniendo aire */
     @media (max-width: 650px) {
       body { padding: 10px 4px; }
       .contenedor { padding: 14px 8px; }
       .seccion { padding: 12px 9px; }
-      .linea-acordes { font-size: 0.88rem; gap: 6px; margin: 7px 0; }
-      .etiqueta-v { font-size: 0.7rem; min-width: 24px; padding: 1px 4px; }
-      .acorde-paren { padding: 1px 4px; font-size: 0.78rem; }
-      .flecha-box { width: 18px; height: 18px; font-size: 0.68rem; }
-      .caja-naranja { padding: 1px 5px; gap: 5px; font-size: 0.84rem; }
-      .stop-icon { font-size: 0.85rem; }
-      .indent-line { padding-left: 30px; }
+      .linea-acordes { font-size: 0.94rem; gap: 9px; margin: 10px 0; }
+      .etiqueta-v { font-size: 0.74rem; min-width: 26px; padding: 2px 5px; margin-right: 3px; }
+      .acorde-paren { padding: 1px 5px; font-size: 0.82rem; }
+      .flecha-box { width: 20px; height: 20px; font-size: 0.72rem; }
+      .caja-naranja { padding: 1px 7px; gap: 7px; font-size: 0.86rem; }
+      .stop-icon { font-size: 0.88rem; }
+      .indent-line { padding-left: 32px; }
       .lyrics-block { font-size: 0.88rem; }
     }
 
     @media (max-width: 390px) {
       .contenedor { padding: 12px 6px; }
       .seccion { padding: 10px 7px; }
-      .linea-acordes { font-size: 0.8rem; gap: 4.5px; }
-      .etiqueta-v { font-size: 0.65rem; min-width: 21px; padding: 1px 3px; }
-      .acorde-paren { padding: 1px 3px; font-size: 0.72rem; }
-      .flecha-box { width: 16px; height: 16px; font-size: 0.6rem; }
-      .caja-naranja { padding: 1px 4px; gap: 4px; font-size: 0.78rem; }
-      .indent-line { padding-left: 26px; }
+      .linea-acordes { font-size: 0.84rem; gap: 7px; margin: 9px 0; }
+      .etiqueta-v { font-size: 0.68rem; min-width: 23px; padding: 1px 4px; margin-right: 2px; }
+      .acorde-paren { padding: 1px 4px; font-size: 0.75rem; }
+      .flecha-box { width: 18px; height: 18px; font-size: 0.64rem; }
+      .caja-naranja { padding: 1px 5px; gap: 5px; font-size: 0.8rem; }
+      .indent-line { padding-left: 28px; }
     }
   </style>
 </head>
