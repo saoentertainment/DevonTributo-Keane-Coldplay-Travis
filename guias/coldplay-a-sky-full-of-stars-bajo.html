@@ -15,7 +15,7 @@
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
       background-color: #0d0d0d; color: #000; line-height: 1.7;
-      padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+      padding: 14px 8px; display: flex; flex-direction: column; align-items: center; min-height: 100vh;
     }
     header { text-align: center; margin-bottom: 20px; padding: 10px; }
     header a { display: inline-block; text-decoration: none; }
@@ -42,95 +42,94 @@
     .controles {
       position: sticky; top: 10px; z-index: 100;
       display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      background-color: rgba(26, 26, 26, 0.95); padding: 12px 16px;
+      background-color: rgba(26, 26, 26, 0.95); padding: 10px 12px;
       border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(8px); width: 100%; max-width: 860px; border: 1px solid rgba(255,255,255,.1);
     }
     .controles button {
       background: linear-gradient(135deg, #ffe14a, #ff8a3d); color: #000;
-      border: none; padding: 10px 16px; border-radius: 8px;
-      font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: transform 0.15s;
+      border: none; padding: 9px 14px; border-radius: 8px;
+      font-weight: bold; font-size: 0.85rem; cursor: pointer; transition: transform 0.15s;
       box-shadow: 0 2px 8px rgba(255, 225, 74, 0.3);
     }
     .controles button:hover { transform: translateY(-2px); }
-    .controles .velocidad { color: #fff; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; padding: 0 8px; }
+    .controles .velocidad { color: #fff; font-weight: bold; font-size: 0.88rem; display: flex; align-items: center; padding: 0 6px; }
 
     /* CONTENEDOR PRINCIPAL */
     .contenedor {
       width: 100%; max-width: 860px; background-color: #1a1a1a;
-      border-radius: 12px; padding: 25px; box-shadow: 0 0 25px rgba(255, 225, 74, 0.1);
+      border-radius: 12px; padding: 22px; box-shadow: 0 0 25px rgba(255, 225, 74, 0.1);
       border: 1px solid rgba(255,255,255,.05);
     }
 
     /* SECCIONES */
-    .seccion { margin-bottom: 22px; padding: 18px 22px; border-radius: 10px; text-align: left; }
+    .seccion { margin-bottom: 20px; padding: 16px 18px; border-radius: 10px; text-align: left; }
     .etiqueta {
-      display: inline-block; font-size: 0.78rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: 1px; padding: 4px 12px;
-      border-radius: 20px; margin-bottom: 14px; background-color: rgba(0, 0, 0, 0.22); color: #000;
+      display: inline-block; font-size: 0.76rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1px; padding: 3px 11px;
+      border-radius: 20px; margin-bottom: 12px; background-color: rgba(0, 0, 0, 0.22); color: #000;
     }
 
     .solo { background-color: #d3d3d3; }
     .estrofa { background-color: #add8e6; }
     .todos { background-color: #e6e6e6; }
     .puente { background-color: #ffd966; }
-    .coro { background-color: #ff6b6b; }
 
     /* SUBTÍTULO INTERNO (ej: BASS MARCANDO) */
     .sub-titulo {
-      font-size: 0.95rem; font-weight: 900; text-transform: uppercase;
-      letter-spacing: 0.8px; color: #111; margin: 16px 0 10px;
+      font-size: 0.92rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #111; margin: 14px 0 8px;
       padding-bottom: 4px; border-bottom: 2px solid rgba(0,0,0,0.18);
     }
 
-    /* LÍNEAS Y ACORDES CON BUEN ESPACIADO */
+    /* LÍNEAS Y ACORDES: UNA SOLA LÍNEA POR RENGLÓN */
     .linea-acordes { 
-      display: flex; flex-wrap: wrap; align-items: center; 
-      gap: 12px 22px; /* fila / columna: bien separados */
-      margin: 10px 0; font-family: 'Consolas', monospace; 
-      font-size: 1.12rem; font-weight: 700; color: #000;
+      display: flex; flex-wrap: nowrap; align-items: center; 
+      gap: 10px;
+      margin: 9px 0; font-family: 'Consolas', monospace; 
+      font-size: 1.05rem; font-weight: 700; color: #000;
+      white-space: nowrap;
     }
     
     .etiqueta-v {
       font-weight: 900; color: #4a2000; background-color: #fbdab1;
-      padding: 3px 10px; border-radius: 5px; border: 1px solid #d2b48c;
-      font-family: 'Segoe UI', sans-serif; font-size: 0.9rem;
-      display: inline-block; min-width: 36px; text-align: center; flex-shrink: 0;
+      padding: 2px 7px; border-radius: 4px; border: 1px solid #d2b48c;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.82rem;
+      display: inline-block; min-width: 30px; text-align: center; flex-shrink: 0;
     }
 
     .prefix-slot {
-      display: inline-flex; align-items: center; width: 64px; flex-shrink: 0;
+      display: inline-flex; align-items: center; flex-shrink: 0;
     }
+    /* El truco: si está vacío, no ocupa espacio */
+    .prefix-slot:empty { display: none; }
 
-    .acorde { 
-      font-weight: 800; white-space: nowrap; padding: 2px 4px;
-    }
+    .acorde { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
     .acorde-paren {
       background-color: #ffcccc; color: #cc0000; font-weight: 900;
-      padding: 2px 8px; border-radius: 5px; border: 1px solid #ff6666;
-      letter-spacing: 0.5px; white-space: nowrap;
+      padding: 1px 6px; border-radius: 4px; border: 1px solid #ff6666;
+      letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0;
+      font-size: 0.92em;
     }
 
     /* CAJITA NARANJA PARA D# D# */
     .caja-naranja {
       background-color: #ffe0c2; border: 1.5px solid #e67e22;
-      padding: 2px 10px; border-radius: 5px; font-weight: 900;
-      color: #000; white-space: nowrap; display: inline-flex; gap: 12px;
+      padding: 1px 8px; border-radius: 5px; font-weight: 900;
+      color: #000; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+      flex-shrink: 0;
     }
 
     /* FLECHAS AZULES */
     .flecha-box {
       display: inline-grid; place-items: center;
-      width: 26px; height: 26px; border-radius: 5px;
+      width: 22px; height: 22px; border-radius: 4px;
       background-color: #2b7de9; border: 1.5px solid #1a5bb8;
-      color: #fff; font-size: 0.9rem; font-weight: 900; line-height: 1;
+      color: #fff; font-size: 0.78rem; font-weight: 900; line-height: 1;
       flex-shrink: 0;
     }
 
-    /* STOP ROJO */
-    .stop-icon {
-      font-size: 1.1rem; line-height: 1; flex-shrink: 0;
-    }
+    .stop-icon { font-size: 1rem; line-height: 1; flex-shrink: 0; }
 
     .subrayado {
       text-decoration: underline;
@@ -138,31 +137,48 @@
       text-underline-offset: 4px;
     }
 
+    .indent-line { padding-left: 38px; }
+
     /* LETRAS */
     .lyrics-block {
       display: flex; flex-direction: column; gap: 4px;
-      font-family: 'Segoe UI', Arial, sans-serif; font-size: 0.98rem;
-      font-weight: 700; color: #111; line-height: 1.55; margin: 4px 0 12px;
+      font-family: 'Segoe UI', Arial, sans-serif; font-size: 0.95rem;
+      font-weight: 700; color: #111; line-height: 1.55; margin: 4px 0 10px;
     }
     .letra-roja { color: #d10000; font-weight: 800; font-style: italic; }
     .only-piano-txt {
-      font-family: 'Segoe UI', sans-serif; font-size: 0.88rem;
-      font-weight: 900; letter-spacing: 0.5px; color: #222;
+      font-family: 'Segoe UI', sans-serif; font-size: 0.85rem;
+      font-weight: 900; letter-spacing: 0.4px; color: #222;
       background: rgba(0,0,0,.08); padding: 2px 8px; border-radius: 4px;
     }
 
     footer { margin-top: 30px; color: #888; font-size: 0.85rem; text-align: center; padding-bottom: 20px; width: 100%; max-width: 860px; border-top: 1px solid #222; padding-top: 20px;}
     footer strong { color: #ffe14a; }
 
+    /* AJUSTES PARA CELULAR: compactar sin que salte de línea */
     @media (max-width: 650px) {
-      .contenedor { padding: 15px 10px; }
-      .seccion { padding: 14px 12px; }
-      .linea-acordes { font-size: 0.98rem; gap: 10px 14px; }
-      .etiqueta-v { font-size: 0.78rem; min-width: 30px; padding: 2px 6px; }
-      .prefix-slot { width: 48px; }
-      .acorde-paren { padding: 2px 6px; font-size: 0.88rem; }
-      .flecha-box { width: 22px; height: 22px; font-size: 0.8rem; }
-      .caja-naranja { padding: 2px 7px; gap: 8px; font-size: 0.9rem; }
+      body { padding: 10px 4px; }
+      .contenedor { padding: 14px 8px; }
+      .seccion { padding: 12px 9px; }
+      .linea-acordes { font-size: 0.88rem; gap: 6px; margin: 7px 0; }
+      .etiqueta-v { font-size: 0.7rem; min-width: 24px; padding: 1px 4px; }
+      .acorde-paren { padding: 1px 4px; font-size: 0.78rem; }
+      .flecha-box { width: 18px; height: 18px; font-size: 0.68rem; }
+      .caja-naranja { padding: 1px 5px; gap: 5px; font-size: 0.84rem; }
+      .stop-icon { font-size: 0.85rem; }
+      .indent-line { padding-left: 30px; }
+      .lyrics-block { font-size: 0.88rem; }
+    }
+
+    @media (max-width: 390px) {
+      .contenedor { padding: 12px 6px; }
+      .seccion { padding: 10px 7px; }
+      .linea-acordes { font-size: 0.8rem; gap: 4.5px; }
+      .etiqueta-v { font-size: 0.65rem; min-width: 21px; padding: 1px 3px; }
+      .acorde-paren { padding: 1px 3px; font-size: 0.72rem; }
+      .flecha-box { width: 16px; height: 16px; font-size: 0.6rem; }
+      .caja-naranja { padding: 1px 4px; gap: 4px; font-size: 0.78rem; }
+      .indent-line { padding-left: 26px; }
     }
   </style>
 </head>
@@ -194,8 +210,6 @@
     <section class="seccion solo">
       <span class="etiqueta">🎵 🎹 ONLY</span>
       <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">|</span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
@@ -206,7 +220,7 @@
       </div>
     </section>
 
-    <!-- ESTROFA 1 (LETRA) -->
+    <!-- ESTROFA 1 -->
     <section class="seccion estrofa">
       <span class="etiqueta">1️⃣ ESTROFA</span>
       <div class="lyrics-block">
@@ -227,7 +241,6 @@
       <span class="etiqueta">🎵 TODOS</span>
       <div class="linea-acordes">
         <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
@@ -239,7 +252,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
@@ -251,12 +263,9 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
         <span class="only-piano-txt">ONLY PIANO</span>
       </div>
-      <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
+      <div class="linea-acordes indent-line">
         <span class="acorde">|</span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
@@ -267,7 +276,7 @@
       </div>
     </section>
 
-    <!-- ESTROFA 2 (BASS MARCANDO) -->
+    <!-- ESTROFA 2 + BASS MARCANDO -->
     <section class="seccion estrofa">
       <span class="etiqueta">1️⃣ ESTROFA</span>
       <div class="lyrics-block">
@@ -279,7 +288,6 @@
 
       <div class="linea-acordes">
         <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
@@ -287,7 +295,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
@@ -295,7 +302,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V5</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
@@ -303,7 +309,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V6</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
@@ -311,20 +316,18 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V7</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
         <span class="acorde">A#</span>
       </div>
 
-      <div class="lyrics-block" style="margin-top:8px;">
+      <div class="lyrics-block" style="margin-top:6px;">
         <span class="letra-roja">'Cause in a sky, 'cause in a sky full of stars</span>
       </div>
 
       <div class="linea-acordes">
         <span class="etiqueta-v">V8</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde">f#</span>
@@ -332,7 +335,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V9</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="acorde">B</span>
         <span class="acorde subrayado">f#</span>
@@ -341,65 +343,11 @@
       </div>
     </section>
 
-    <!-- TODOS 2 -->
-    <section class="seccion todos">
-      <span class="etiqueta">🎵 TODOS</span>
-      <div class="linea-acordes">
-        <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(C#)</span>
-        <span class="acorde">B</span>
-        <span class="acorde">f#</span>
-        <span class="acorde">f</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(A#)</span>
-      </div>
-      <div class="linea-acordes">
-        <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(C#)</span>
-        <span class="acorde">B</span>
-        <span class="acorde">f#</span>
-        <span class="acorde">C#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(f)</span>
-      </div>
-      <div class="linea-acordes">
-        <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(C#)</span>
-        <span class="acorde">B</span>
-        <span class="acorde">f#</span>
-        <span class="acorde">C#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(f)</span>
-      </div>
-      <div class="linea-acordes">
-        <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
-        <span class="acorde">D#</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(C#)</span>
-        <span class="acorde">B</span>
-        <span class="acorde">f#</span>
-        <span class="acorde">f</span>
-        <span class="flecha-box" title="Flecha izquierda">⬅</span>
-        <span class="acorde-paren">(A#)</span>
-      </div>
-    </section>
-
     <!-- PUENTE -->
     <section class="seccion puente">
       <span class="etiqueta">🌉 PUENTE</span>
       <div class="linea-acordes">
         <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="acorde">D#</span>
@@ -409,7 +357,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="acorde">D#</span>
@@ -419,7 +366,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="acorde">D#</span>
@@ -432,7 +378,6 @@
 
       <div class="linea-acordes">
         <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="caja-naranja"><span>D#</span><span>D#</span></span>
@@ -441,7 +386,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V5</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="caja-naranja"><span>D#</span><span>D#</span></span>
@@ -450,7 +394,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V6</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">B</span>
         <span class="acorde">C#</span>
         <span class="acorde subrayado">D#</span>
@@ -459,12 +402,11 @@
       </div>
     </section>
 
-    <!-- CORO / TODOS FINAL -->
-    <section class="seccion coro">
-      <span class="etiqueta">🎵 TODOS · CORO FINAL</span>
+    <!-- TODOS FINAL -->
+    <section class="seccion todos">
+      <span class="etiqueta">🎵 TODOS</span>
       <div class="linea-acordes">
         <span class="etiqueta-v">V1</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
@@ -476,7 +418,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V2</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
@@ -488,7 +429,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V3</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
@@ -500,7 +440,6 @@
       </div>
       <div class="linea-acordes">
         <span class="etiqueta-v">V4</span>
-        <span class="prefix-slot"></span>
         <span class="acorde">D#</span>
         <span class="flecha-box" title="Flecha izquierda">⬅</span>
         <span class="acorde-paren">(C#)</span>
