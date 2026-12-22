@@ -33,5 +33,6 @@ const GUIAS = {
   "travis-turn": ["bajo"],
   "travis-why-does-it-always-rain-on-me": ["bajo"],
   "keane-bedshaped": ["bajo"],
-  "coldplay-a-sky-full-of-stars": ["bajo"],  
+  "coldplay-a-sky-full-of-stars": ["bajo"],
+  "coldplay-speed-of-sound": ["bajo"],
 };
